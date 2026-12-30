@@ -269,12 +269,13 @@ dotnet ef migrations add AddRoomNotes --project Housing.Api</code></pre>
 
 <section id="vercel">
 <h2>عرض الموقع على <span dir="ltr">Vercel</span></h2>
-<div class="note warn"><p><strong>الحالة:</strong> ملفات النشر جاهزة ومجربة محليا خطوة بخطوة، لكن بناء الحاوية نفسها يُجرب لأول مرة عند ربط المشروع بـ<span dir="ltr">Vercel</span>.</p></div>
+<div class="note"><p><strong>الموقع يعمل:</strong> <a href="https://iu-housing-system.vercel.app" dir="ltr">iu-housing-system.vercel.app</a>. شارك هذا الرابط فقط، لأن الروابط الطويلة الخاصة بكل نشر تطلب تسجيل الدخول في <span dir="ltr">Vercel</span>.</p></div>
 <p>كل رفع إلى <code>main</code> يحدّث الموقع تلقائيا على رابط ثابت. الفروع الأخرى لا تُنشر، حتى لا يغير تعديل تجريبي قاعدة الموقع.</p>
-<h3>الربط، مرة واحدة من صاحب المستودع</h3>
+<h3>خطوات الربط</h3>
+<p>تمت، ولا يحتاجها الزملاء. نحتفظ بها لو احتجنا إعادة الربط.</p>
 <ol>
-<li>في <span dir="ltr">Vercel</span> سجل الدخول بحساب <span dir="ltr">GitHub</span>، ثم <span dir="ltr">Add New ← Project</span> واختر المستودع، ثم <span dir="ltr">Deploy</span>.</li>
-<li>يفشل النشر الأول، وهذا متوقع لأن قاعدة البيانات لم تُربط بعد.</li>
+<li>في <span dir="ltr">Vercel</span> سجل الدخول بحساب <span dir="ltr">GitHub</span>، ثم <span dir="ltr">Add New ← Project</span> واختر المستودع. اترك <span dir="ltr">Root Directory</span> فارغا، وإلا يفشل البناء لأن <code>Dockerfile</code> في المجلد الرئيسي. ثم <span dir="ltr">Deploy</span>.</li>
+<li>لن يفتح الموقع بعد أول نشر، لأن قاعدة البيانات لم تُربط بعد.</li>
 <li>من <span dir="ltr">Storage</span> أنشئ قاعدة <span dir="ltr">Neon</span> بالخطة المجانية. اختر منطقة <span dir="ltr">Frankfurt</span> إن وجدت، لأن الموقع يعمل منها.</li>
 <li>اربطها بالمشروع من <span dir="ltr">Connect to Project</span>، وحدد <span dir="ltr">Production</span> فقط.</li>
 <li>من <span dir="ltr">Deployments</span> افتح آخر نشر واختر <span dir="ltr">Redeploy</span>.</li>
