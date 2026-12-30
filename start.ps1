@@ -11,6 +11,8 @@ $port = 54329
 $env:Path = "C:\Program Files\dotnet;C:\Program Files\nodejs;$env:Path"
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 
+# يفعل الفحص الذي يمنع أي كوميت فيه اسم غير صاحبه
+if ((Test-Path "$root\.git") -and (Get-Command git -ErrorAction SilentlyContinue)) { git -C $root config core.hooksPath .githooks }
 if (-not (Test-Path "$bin\postgres.exe")) { throw 'شغل setup.ps1 أولا، فهو يجهز قاعدة البيانات.' }
 if (-not (Test-Path (Join-Path $data 'PG_VERSION'))) {
     # كلمة مرور معلنة عمدا: البيانات وهمية، والقاعدة لا تقبل الاتصال إلا من الجهاز نفسه
