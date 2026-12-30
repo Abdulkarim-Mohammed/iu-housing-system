@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Housing.Api;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 
@@ -11,7 +12,9 @@ var demo = builder.Configuration["Auth:Mode"] == "Demo";
 if (!demo) throw new InvalidOperationException("الدخول الموحد لم يُربط بعد. النسخة الحالية تعمل فقط مع Auth:Mode=Demo.");
 if (builder.Environment.IsProduction()) throw new InvalidOperationException("الدخول التجريبي ممنوع في بيئة الإنتاج.");
 
-builder.Services.AddDbContext<HousingDb>((sp, o) => o.UseNpgsql(sp.GetRequiredService<IConfiguration>().GetConnectionString("Housing")));
+builder.Services.AddDbContext<HousingDb>((sp, o) => o.UseNpgsql(Connection.From(sp.GetRequiredService<IConfiguration>())));
+// مفاتيح الجلسات في قاعدة البيانات، حتى لا يخرج المستخدم من حسابه كلما أعادت الاستضافة تشغيل الخادم
+builder.Services.AddDataProtection().SetApplicationName("housing").PersistKeysToDbContext<HousingDb>();
 builder.Services.AddScoped<IStudentDirectory, MockStudentDirectory>();
 builder.Services.AddScoped<Rules>();
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));

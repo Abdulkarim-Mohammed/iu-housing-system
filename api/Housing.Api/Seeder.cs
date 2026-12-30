@@ -16,6 +16,11 @@ public static class Seeder
     public static async Task Run(HousingDb db)
     {
         if (await db.Users.AnyAsync()) return;
+        // إذا بدأ خادمان معا ينتظر الثاني الأول. وإذا انقطعت التعبئة لا يبقى منها شيء
+        db.Database.SetCommandTimeout(180);
+        await using var tx = await db.Database.BeginTransactionAsync();
+        await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(441)");
+        if (await db.Users.AnyAsync()) return;
         var rnd = new Random(42);
         var now = DateTime.UtcNow;
 
@@ -93,6 +98,7 @@ public static class Seeder
         }
         db.Tickets.AddRange(tickets);
         await db.SaveChangesAsync();
+        await tx.CommitAsync();
 
         Invoice Paid(User s, Term t, decimal deposit, int daysAgo) => new()
         {

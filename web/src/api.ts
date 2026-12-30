@@ -19,7 +19,7 @@ export async function call<T = void>(url: string, body?: unknown, method = body 
   } catch { throw new ApiError('تعذر الاتصال بالخادم. تحقق من الشبكة وحاول مجددا.', 0) }
   if (!r.ok) {
     const e = await r.json().catch(() => null)
-    throw new ApiError(e?.message ?? (r.status === 401 ? 'انتهت الجلسة. سجل الدخول من جديد.' : r.status === 403 ? 'لا تملك صلاحية لهذا الإجراء.' : 'حدث خطأ غير متوقع.'), r.status, e?.code)
+    throw new ApiError(e?.message ?? (r.status === 401 ? 'انتهت الجلسة. سجل الدخول من جديد.' : r.status === 403 ? 'لا تملك صلاحية لهذا الإجراء.' : r.status === 413 ? 'الملفات المرسلة أكبر من الحد المسموح.' : 'حدث خطأ غير متوقع.'), r.status, e?.code)
   }
   return (r.status === 204 ? undefined : await r.json()) as T
 }

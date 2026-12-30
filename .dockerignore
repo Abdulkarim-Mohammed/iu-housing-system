@@ -1,0 +1,9 @@
+**/node_modules
+**/bin
+**/obj
+**/wwwroot
+.git
+.tools
+.vercel
+private
+.env*

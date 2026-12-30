@@ -1,8 +1,9 @@
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Housing.Api;
 
-public class HousingDb(DbContextOptions<HousingDb> o) : DbContext(o)
+public class HousingDb(DbContextOptions<HousingDb> o) : DbContext(o), IDataProtectionKeyContext
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<MockAcademicRecord> MockAcademicRecords => Set<MockAcademicRecord>();
@@ -20,6 +21,7 @@ public class HousingDb(DbContextOptions<HousingDb> o) : DbContext(o)
     public DbSet<Complaint> Complaints => Set<Complaint>();
     public DbSet<Attachment> Attachments => Set<Attachment>();
     public DbSet<AuditEntry> Audit => Set<AuditEntry>();
+    public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
 
     protected override void ConfigureConventions(ModelConfigurationBuilder b)
     {

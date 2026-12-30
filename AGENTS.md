@@ -73,6 +73,7 @@ curl -b jar http://localhost:5080/api/me
 | `api/Housing.Api/Files.cs` | المرفقات وفحص نوعها وصلاحية فتحها |
 | `api/Housing.Api/StudentDirectory.cs` | `IStudentDirectory`: نقطة الربط مع النظام الأكاديمي |
 | `api/Housing.Api/Areas.cs` | المرافق المشتركة ومفاتيحها |
+| `api/Housing.Api/Connection.cs` | الاتصال بالقاعدة: من `start.ps1` محليا، ومن `DATABASE_URL` في Vercel |
 | `api/Housing.Api/Seeder.cs` | البيانات الوهمية: 3 وحدات، في كل منها 165 غرفة |
 | `api/Housing.Api/Migrations` | ترقيات الجداول، وتُطبق تلقائيا عند التشغيل |
 | `web/src/App.tsx` | القوائم والمسارات لكل دور، وصفحة الدخول |
@@ -178,7 +179,6 @@ dotnet ef migrations add AddRoomNotes --project Housing.Api
 
 | المهمة | أين تبدأ |
 |---|---|
-| النشر على Vercel | لا يوجد `Dockerfile` بعد. التفاصيل في قسم Vercel من الخطة |
 | الواجهة الإنجليزية | النصوص الآن داخل ملفات `web/src` مباشرة |
 | الإشعارات والتذكير | لا يوجد جدول أو خدمة لها بعد |
 | انتهاء حجز السرير تلقائيا | حالة `Reserved` في `Assignment`. المهلة لم تُحدد، فاسأل |
@@ -186,4 +186,6 @@ dotnet ef migrations add AddRoomNotes --project Housing.Api
 | أرقام الغرف والمرافق الحقيقية | تنتظر المستخدم. لا تخترعها |
 | الدخول بالحساب الجامعي والربط الأكاديمي والبنكي | تنتظر موافقة الجامعة |
 
-الخلفية ترفض العمل في بيئة `Production` ما دام الدخول تجريبيا. هذا مقصود، فلا تُزل الفحص.
+الخلفية ترفض العمل في بيئة `Production` ما دام الدخول تجريبيا. هذا مقصود، فلا تُزل الفحص. موقع Vercel يعمل ببيئة `Staging`.
+
+كل رفع إلى `main` يحدّث موقع Vercel عن طريق `Dockerfile` و`vercel.json`، وترقيات الجداول تُطبق على قاعدته تلقائيا. فلا ترفع ترقية تحذف بيانات إلا بموافقة المستخدم.

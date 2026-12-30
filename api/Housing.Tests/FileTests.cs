@@ -86,7 +86,7 @@ public class FileTests(App app) : IClassFixture<App>
         // نعيد القاعدة إلى شكلها الأول قبل كل الترقيات
         await using var old = new App();
         var before = await old.Db(d => d.Users.CountAsync());
-        await old.Db(d => d.Database.ExecuteSqlRawAsync("DROP TABLE \"Attachments\"; DROP TABLE \"__EFMigrationsHistory\"; ALTER TABLE \"MockAcademicRecords\" DROP COLUMN \"FullName\"; ALTER TABLE \"Rooms\" DROP COLUMN \"Slot\", DROP COLUMN \"OutOfService\"; ALTER TABLE \"Beds\" ADD \"OutOfService\" boolean NOT NULL DEFAULT false; CREATE TABLE \"HousingRequests\" (\"Id\" int);"));
+        await old.Db(d => d.Database.ExecuteSqlRawAsync("DROP TABLE \"Attachments\"; DROP TABLE \"DataProtectionKeys\"; DROP TABLE \"__EFMigrationsHistory\"; ALTER TABLE \"MockAcademicRecords\" DROP COLUMN \"FullName\"; ALTER TABLE \"Rooms\" DROP COLUMN \"Slot\", DROP COLUMN \"OutOfService\"; ALTER TABLE \"Beds\" ADD \"OutOfService\" boolean NOT NULL DEFAULT false; CREATE TABLE \"HousingRequests\" (\"Id\" int);"));
         await old.Db(async d => { await Upgrade.Run(d); return 0; });
         Assert.Equal(before, await old.Db(d => d.Users.CountAsync()));
         Assert.Equal(0, await old.Db(d => d.Attachments.CountAsync()));
