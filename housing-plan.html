@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة نظام إدارة السكن الطلابي</title>
+<style>
+:root{--ink:#1c2826;--soft:#566461;--line:#d8dfdc;--bg:#fff;--tint:#f2f6f4;--acc:#17624f;--acc2:#dcebe5;--warn:#8a5200;--warnbg:#fdf3e0;--bad:#a8322a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+header{background:var(--acc);color:#fff;padding:56px 0 44px}
+header h1{font-size:clamp(28px,5vw,42px);line-height:1.35;margin:0 0 12px}
+header p{margin:0;max-width:720px;color:#e3f0eb;font-size:18px}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:12px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+section{padding:44px 0 8px}
+h2{font-size:27px;line-height:1.4;margin:0 0 14px}
+h3{font-size:19px;margin:30px 0 8px}
+p{margin:0 0 14px;max-width:760px}
+ul,ol{margin:0 0 16px;padding-inline-start:24px;max-width:780px}
+li{margin-bottom:6px}
+a{color:var(--acc)}
+.tbl{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15.5px;line-height:1.7}
+th,td{text-align:right;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--tint);border-bottom:2px solid var(--acc)}
+tbody th{font-weight:600}
+.note{background:var(--tint);border-radius:8px;padding:16px 20px;margin:18px 0 22px}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.warn{background:var(--warnbg)}
+.warn strong:first-child{color:var(--warn)}
+.flow{list-style:none;padding:0;margin:18px 0 22px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:none}
+.flow li{background:var(--tint);border-radius:8px;padding:14px;margin:0;font-size:15px;line-height:1.65}
+.flow b{display:block;font-size:16px}
+.flow small{color:var(--acc);font-weight:600;font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.arch{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0 22px;font-size:15px;text-align:center;line-height:1.6}
+.arch .row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.arch .row div{background:var(--tint);border-radius:7px;padding:11px}
+.arch .core{background:var(--acc);color:#fff;border-radius:7px;padding:14px}
+.arch .dn{color:var(--soft);padding:7px;font-size:14px}
+.mocks{display:grid;grid-template-columns:270px 1fr;gap:26px;margin:18px 0 22px;align-items:start}
+.phone,.desk{border:1px solid #b9c5c1;background:#fff;font-size:14px;line-height:1.65}
+.phone{border-radius:24px;padding:20px 16px}
+.desk{border-radius:10px;padding:18px}
+.phone h4,.desk h4{margin:0 0 10px;font-size:17px}
+.kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.ok{color:var(--acc);font-weight:600}.no{color:var(--bad);font-weight:600}
+.btn{background:var(--acc);color:#fff;border-radius:8px;text-align:center;padding:9px;margin-top:14px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stats div{background:var(--tint);border-radius:7px;padding:9px 11px}
+.stats b{display:block;font-size:21px;line-height:1.4}
+.bar{display:grid;grid-template-columns:84px 1fr 38px;gap:8px;align-items:center;margin:5px 0}
+.bar i{display:block;height:11px;background:var(--acc);border-radius:0 0 0 0;border-start-end-radius:4px;border-end-end-radius:4px}
+.bar i.hi{background:var(--bad)}
+.cap{color:var(--soft);font-size:14.5px}
+pre{direction:ltr;text-align:left;background:var(--ink);color:#fff;border-radius:8px;padding:13px 16px;margin:8px 0 18px;overflow-x:auto;max-width:780px;line-height:1.7}pre code{background:none;padding:0;color:inherit}
+code{direction:ltr;unicode-bidi:isolate;background:var(--tint);border-radius:4px;padding:1px 6px;font:14px Consolas,monospace}
+#setup td code{white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 48px;font-size:15px;color:var(--soft)}
+@media(max-width:780px){.flow,.two,.mocks{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.phone{max-width:300px}body{font-size:16px}}
+@media print{pre{white-space:pre-wrap;background:none;color:#000;border:1px solid var(--line)}nav{display:none}header{background:none;color:#000;padding:0 0 16px}header p{color:#000}tr,.flow li,.note,.phone,.desk,.arch{break-inside:avoid}h2,h3{break-after:avoid}.tbl{overflow:visible}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>خطة نظام إدارة السكن الطلابي</h1>
+<p>مقترح لتحويل خدمات السكن في الجامعة الإسلامية بالمدينة المنورة من الورق إلى خدمة رقمية داخل موقع الجامعة وتطبيقها. وفيها دليل إعداد البيئة للمطورين. المسودة الثالثة، 30 ديسمبر 2026.</p>
+</div></header>
+<nav aria-label="أقسام الخطة"><div class="wrap">
+<a href="#summary">الملخص</a><a href="#setup">إعداد البيئة</a><a href="#status">المنجز والمتبقي</a><a href="#code">دليل الكود</a><a href="#team">GitHub</a><a href="#vercel">Vercel</a><a href="#problem">المشكلة</a><a href="#users">المستخدمون</a><a href="#renewal">التجديد</a><a href="#rooms">الغرف</a><a href="#maint">الصيانة</a><a href="#stats">الإحصائيات</a><a href="#tech">التقنية والدمج</a><a href="#privacy">الخصوصية</a><a href="#phases">المراحل</a><a href="#open">أسئلة للحسم</a>
+</div></nav>
+<main class="wrap">
+
+<section id="summary">
+<h2>الملخص</h2>
+<p>النظام المقترح يخدم طرفين: الطالب يعرف هل له سكن مسجل، ويجدده، ويرفع بلاغاته من جواله، والإدارة ترى من جدد ومن لم يجدد، والغرف الشاغرة، وحالة كل بلاغ، ومؤشرات كل وحدة سكنية.</p>
+<ul>
+<li><strong>التجديد بلا أوراق:</strong> يقرأ النظام الحالة الأكاديمية من نظام الجامعة، ويتحقق من السداد، ثم يعتمد التجديد. لا يراجع المشرف إلا الحالات الاستثنائية.</li>
+<li><strong>رسوم واضحة:</strong> 1000 ريال لكل ترم، وتأمين 500 ريال يدفعه الطالب الجديد مرة واحدة ويسترده بعد التخرج.</li>
+<li><strong>الغرف محسوبة بالسرير:</strong> كل غرفة فيها سريران، ولكل سرير حالة وساكن، فتُعرف الشواغر فورا بدل الجرد اليدوي.</li>
+<li><strong>خدمة داخل أنظمة الجامعة:</strong> مربع «إدارة السكن» في بوابة الخدمات الإلكترونية، ودخول بالحساب الجامعي، وواجهة ويب واحدة تصلح للبوابة وللجوال.</li>
+<li><strong>يمكن البدء الآن:</strong> يُبنى نموذج كامل ببيانات وهمية، ثم تُستبدل نقاط الربط بالأنظمة الحقيقية بعد موافقة العمادة.</li>
+</ul>
+</section>
+
+<section id="setup">
+<h2>إعداد البيئة للمطورين</h2>
+<p>هذه الخطوات لجهاز ويندوز 10 أو 11. تُنفذ مرة واحدة، وبعدها يكفي أمر التشغيل.</p>
+<h3>1. ثبّت البرامج</h3>
+<div class="tbl"><table>
+<thead><tr><th>البرنامج</th><th>وظيفته</th><th>أمر التثبيت في PowerShell</th></tr></thead>
+<tbody>
+<tr><th><span dir="ltr">Git</span></th><td>تنزيل المشروع ورفع التعديلات بأوامر، ويستخدمه وكيل الذكاء الاصطناعي</td><td><code>winget install --id Git.Git -e</code></td></tr>
+<tr><th><span dir="ltr">.NET SDK 10</span></th><td>تشغيل الخلفية</td><td><code>winget install --id Microsoft.DotNet.SDK.10 -e</code></td></tr>
+<tr><th><span dir="ltr">Node.js</span> 22.12 أو أحدث</th><td>بناء الواجهة</td><td><code>winget install --id OpenJS.NodeJS.LTS -e</code></td></tr>
+<tr><th><span dir="ltr">Visual C++ Runtime</span></th><td>تحتاجه قاعدة البيانات، وغالبا موجود</td><td><code>winget install --id Microsoft.VCRedist.2015+.x64 -e</code></td></tr>
+<tr><th><span dir="ltr">VS Code</span></th><td>محرر الكود، ويمكن استخدام غيره</td><td><code>winget install --id Microsoft.VisualStudioCode -e</code></td></tr>
+</tbody></table></div>
+<p>لا تثبّت <span dir="ltr">PostgreSQL</span>. ملف الإعداد يحمل نسخة خاصة بالمشروع داخل مجلد <code>.tools</code>، ولا تؤثر على جهازك.</p>
+<h3>2. نزّل المشروع</h3>
+<p>افتح <span dir="ltr">PowerShell</span> ونفّذ الأمرين، بعد وضع اسم صاحب المستودع مكان <code>OWNER</code>. التنزيل لا يحتاج حسابا لأن المستودع عام.</p>
+<pre dir="ltr"><code>git clone https://github.com/OWNER/iu-housing-system.git C:\dev\iu-housing-system
+cd C:\dev\iu-housing-system</code></pre>
+<p>اختر مسارا قصيرا بحروف إنجليزية، وليس داخل <span dir="ltr">OneDrive</span>. ولا تستخدم <span dir="ltr">Download ZIP</span> للتطوير، لأن نسخته لا تستقبل التحديثات.</p>
+<h3>3. جهّز المشروع، مرة واحدة</h3>
+<p>في نافذة <span dir="ltr">PowerShell</span> نفسها، داخل مجلد المشروع:</p>
+<pre dir="ltr"><code>powershell -ExecutionPolicy Bypass -File setup.ps1</code></pre>
+<p>يتأكد من البرامج ويذكر الناقص منها، ثم يحمل قاعدة البيانات (نحو 370 ميجابايت). إذا كان الملف المضغوط عند زميلك فأضف <code>-PostgresZip</code> ثم مساره بدل التحميل.</p>
+<h3>4. شغّل النظام</h3>
+<pre dir="ltr"><code>powershell -ExecutionPolicy Bypass -File start.ps1</code></pre>
+<p>افتح <a href="http://localhost:5080">http://localhost:5080</a>. التشغيل الأول أبطأ لأنه يحمل المكتبات، وينشئ الجداول والبيانات الوهمية. اترك النافذة مفتوحة، وللإيقاف اضغط <code>Ctrl+C</code>.</p>
+<h3>الحسابات التجريبية</h3>
+<p>كل البيانات وهمية، لذلك الحسابات معلنة. <strong>الدخول بلا كلمة مرور:</strong> اضغط «إدارة السكن» ثم اختر الحساب.</p>
+<div class="tbl"><table>
+<thead><tr><th>الحساب</th><th>اسم المستخدم</th><th>ما تجربه به</th></tr></thead>
+<tbody>
+<tr><th>طالب ساكن</th><td><code>student.current</code></td><td>التجديد والسداد وبلاغات الصيانة والشكاوى</td></tr>
+<tr><th>طالب خريج</th><td><code>student.graduate</code></td><td>بانتظار الإخلاء واسترداد التأمين</td></tr>
+<tr><th>مدير السكن</th><td><code>admin</code></td><td>كل الوحدات، ومنح السكن، والمالية، والإعدادات</td></tr>
+<tr><th>مشرف الوحدة 1</th><td><code>supervisor1</code></td><td>الوحدة 1 فقط: التسليم والإخلاء والنقل والبلاغات</td></tr>
+<tr><th>موظف الصندوق</th><td><code>finance</code></td><td>مطابقة السداد وصرف التأمين</td></tr>
+<tr><th>فني الصيانة</th><td><code>tech1</code></td><td>البلاغات المسندة إليه</td></tr>
+</tbody></table></div>
+<p>لتجربة منح السكن من حساب المدير استخدم الرقم الجامعي <code>441730582</code>.</p>
+<h3>قاعدة البيانات المحلية</h3>
+<div class="tbl"><table>
+<thead><tr><th>الخانة</th><th>القيمة</th></tr></thead>
+<tbody>
+<tr><th>العنوان</th><td><code>127.0.0.1</code></td></tr>
+<tr><th>المنفذ</th><td><code>54329</code></td></tr>
+<tr><th>اسم القاعدة</th><td><code>housing</code></td></tr>
+<tr><th>اسم المستخدم</th><td><code>housing</code></td></tr>
+<tr><th>كلمة المرور</th><td><code>housing-demo</code></td></tr>
+</tbody></table></div>
+<p>تعمل على جهازك فقط، ولكل مطور قاعدته، فما تدخله لا يظهر عند زملائك. يمكن فتحها ببرنامج مثل <span dir="ltr">DBeaver</span> أثناء تشغيل النظام. النسخ المجهزة قبل 30 ديسمبر 2026 كلمة مرورها في <code>.tools/db-password.txt</code>.</p>
+<h3>الأوامر اليومية</h3>
+<div class="tbl"><table>
+<thead><tr><th>المطلوب</th><th>الأمر</th></tr></thead>
+<tbody>
+<tr><th>تشغيل النظام</th><td><code>powershell -ExecutionPolicy Bypass -File start.ps1</code></td></tr>
+<tr><th>إعادة البيانات الوهمية (يحذف ما أدخلته)</th><td><code>powershell -ExecutionPolicy Bypass -File start.ps1 -Reset</code></td></tr>
+<tr><th>تشغيل الاختبارات</th><td><code>powershell -ExecutionPolicy Bypass -File test.ps1</code></td></tr>
+<tr><th>إيقاف قاعدة البيانات</th><td><code>powershell -ExecutionPolicy Bypass -File stop.ps1</code></td></tr>
+<tr><th>ظهور تعديلات الواجهة فورا</th><td>اترك النظام يعمل، وفي نافذة ثانية نفذ <code>cd web</code> ثم <code>npm run dev</code>، وافتح <code>http://localhost:5173</code></td></tr>
+</tbody></table></div>
+<p>تعديل ملفات الخلفية يحتاج إيقاف <code>start.ps1</code> وتشغيله من جديد. وأوقفه أيضا قبل الاختبارات.</p>
+<h3 id="agent">البدء مع وكيل الذكاء الاصطناعي</h3>
+<p>كل ما يحتاجه الوكيل في ملف <code>AGENTS.md</code>: التشغيل، والحسابات، وبنية الكود، وقواعد السكن، وقرارات التصميم، والمهام المتبقية. تقرأه وكلاء كثيرة تلقائيا، ويقرؤه <span dir="ltr">Claude Code</span> عن طريق <code>CLAUDE.md</code>. افتح مجلد المشروع في الوكيل، ثم انسخ له:</p>
+<div class="note"><p>اقرأ AGENTS.md كاملا. جهّز المشروع وشغّله على جهازي وتأكد أن الاختبارات تنجح، واشرح لي قبل تثبيت أي برنامج. بعدها لخص لي المشروع والمهام المتبقية، وانتظر حتى أختار المهمة. ولا ترفع شيئا قبل موافقتي ونجاح الاختبارات.</p></div>
+<h3>إذا واجهتك مشكلة</h3>
+<div class="tbl"><table>
+<thead><tr><th>ما يظهر</th><th>الحل</th></tr></thead>
+<tbody>
+<tr><th><code>dotnet</code> أو <code>npm</code> غير معروف</th><td>أغلق النافذة وافتح نافذة جديدة بعد التثبيت</td></tr>
+<tr><th>«شغل setup.ps1 أولا»</th><td>لم تكتمل الخطوة 3. أعد تشغيلها</td></tr>
+<tr><th><code>PostgreSQL did not start</code></th><td>اقرأ <code>.tools/postgres.log</code>. وتأكد أنه لا توجد نسخة أخرى من المشروع تعمل على الجهاز نفسه</td></tr>
+<tr><th><code>address already in use</code> للمنفذ 5080</th><td>النظام يعمل في نافذة أخرى. أغلقها</td></tr>
+<tr><th>سطر <code>fail</code> عن الاتصال بقاعدة <code>housing</code> في أول تشغيل</th><td>طبيعي، لأن القاعدة لم تُنشأ بعد. التشغيل سليم إذا ظهر بعده <code>Now listening on</code></td></tr>
+<tr><th>ملف مقفل أثناء البناء أو الاختبار</th><td>أوقف النظام ثم أعد المحاولة</td></tr>
+</tbody></table></div>
+<p class="cap">ملفات التشغيل لويندوز فقط. على ماك أو لينكس يلزم تثبيت <span dir="ltr">PostgreSQL 17</span> يدويا، وبناء الواجهة، ووضع بيانات الاتصال في المتغير <code>ConnectionStrings__Housing</code>، ولم نجرب ذلك.</p>
+</section>
+
+<section id="status">
+<h2>المنجز والمتبقي</h2>
+<p>النسخة الحالية نموذج يعمل كاملا ببيانات وهمية: 3 وحدات، في كل منها 165 غرفة على ثلاثة أدوار.</p>
+<div class="two">
+<div><h3>يعمل الآن</h3><ul>
+<li>منح السكن من الإدارة، والتسليم، والإخلاء</li>
+<li>التجديد، والفواتير، ورفع الإيصال، ومطابقته</li>
+<li>التأمين واسترداده</li>
+<li>مخطط تفاعلي للوحدة بحالات الغرف الأربع، وملف <span dir="ltr">PDF</span> له</li>
+<li>النقل والتبديل داخل الوحدة</li>
+<li>بطاقات الأبواب: تسليم، وفقدان، وبدل، وإلغاء</li>
+<li>بلاغات الصيانة بالصور، والشكاوى والرد عليها</li>
+<li>المؤشرات، وسجل العمليات، وإعدادات الترم</li></ul></div>
+<div><h3>لم يُنفذ بعد</h3><ul>
+<li>الدخول بالحساب الجامعي الحقيقي</li>
+<li>الربط بالنظام الأكاديمي والبنك</li>
+<li>الإشعارات والتذكير</li>
+<li>الواجهة الإنجليزية</li>
+<li>انتهاء حجز السرير تلقائيا</li>
+<li>سجل الأثاث المفصل</li>
+<li>فحص الفيروسات للمرفقات، ومدة حفظها</li>
+<li>أرقام الغرف والمرافق الحقيقية، فالترقيم الحالي مؤقت</li></ul></div>
+</div>
+</section>
+
+<section id="code">
+<h2>دليل الكود</h2>
+<p>الواجهة صفحات <span dir="ltr">React</span> تطلب البيانات من الخلفية عبر روابط تبدأ بـ<code>/api</code>. الخلفية تفحص الصلاحية وقواعد السكن، ثم تقرأ من قاعدة البيانات أو تكتب فيها. وعند التشغيل المعتاد تقدم الخلفية الواجهة أيضا من العنوان نفسه.</p>
+<div class="tbl"><table>
+<thead><tr><th>التقنية</th><th>الإصدار</th><th>الاستخدام</th></tr></thead>
+<tbody>
+<tr><th><span dir="ltr">ASP.NET Core</span> بلغة <span dir="ltr">C#</span></th><td>10</td><td>الخلفية</td></tr>
+<tr><th><span dir="ltr">Entity Framework Core</span></th><td>10</td><td>التعامل مع قاعدة البيانات وترقية جداولها</td></tr>
+<tr><th><span dir="ltr">PostgreSQL</span></th><td>17</td><td>قاعدة البيانات</td></tr>
+<tr><th><span dir="ltr">React + TypeScript</span></th><td>19 و7</td><td>الواجهة</td></tr>
+<tr><th><span dir="ltr">Vite</span></th><td>8</td><td>تشغيل الواجهة وبناؤها</td></tr>
+<tr><th><span dir="ltr">xUnit</span></th><td>2</td><td>اختبارات الخلفية</td></tr>
+</tbody></table></div>
+<h3>أين أعدل؟</h3>
+<div class="tbl"><table>
+<thead><tr><th>الملف</th><th>محتواه</th></tr></thead>
+<tbody>
+<tr><th><code>api/Housing.Api/Rules.cs</code></th><td>قواعد السكن: الأهلية، والتسليم، والإخلاء، والنقل، ومطابقة السداد</td></tr>
+<tr><th><code>api/Housing.Api/Models.cs</code></th><td>الجداول والحالات. والقيود في <code>HousingDb.cs</code></td></tr>
+<tr><th><code>StudentApi.cs</code> و<code>StaffApi.cs</code> و<code>TicketApi.cs</code></th><td>روابط الطالب، والإدارة والصندوق، والصيانة</td></tr>
+<tr><th><code>api/Housing.Api/Program.cs</code></th><td>تشغيل الخلفية والحماية ورسائل الأخطاء</td></tr>
+<tr><th><code>api/Housing.Api/StudentDirectory.cs</code></th><td>مكان الربط مع النظام الأكاديمي مستقبلا</td></tr>
+<tr><th><code>api/Housing.Api/Seeder.cs</code></th><td>البيانات الوهمية والحسابات التجريبية</td></tr>
+<tr><th><code>api/Housing.Tests</code></th><td>الاختبارات</td></tr>
+<tr><th><code>web/src/App.tsx</code></th><td>القوائم والصفحات لكل دور</td></tr>
+<tr><th><code>Student.tsx</code> و<code>Staff.tsx</code> و<code>Finance.tsx</code> و<code>Tickets.tsx</code></th><td>صفحات كل قسم</td></tr>
+<tr><th><code>web/src/Unit.tsx</code> و<code>unitPlan.ts</code></th><td>صفحة الوحدة، ومواقع الغرف على المخطط</td></tr>
+<tr><th><code>web/src/api.ts</code> و<code>ui.tsx</code></th><td>الاتصال بالخلفية، والعناصر المشتركة</td></tr>
+</tbody></table></div>
+<h3>قواعد لا تُكسر</h3>
+<ul>
+<li>كل غرفة سريران. و«خارج الخدمة» للغرفة كاملة، لا لسرير وحده.</li>
+<li>السكن تمنحه الإدارة فقط، والطالب لا يطلبه.</li>
+<li>من أجل الترم أو اعتذر عنه يُسحب سكنه.</li>
+<li>النقل والتبديل داخل الوحدة نفسها فقط، وبعد إعادة برمجة البطاقات.</li>
+<li>لا يُعتمد التجديد قبل مطابقة السداد.</li>
+<li>كل إجراء مؤثر له رسالة تأكيد بسيطة.</li>
+<li>أي قاعدة تُفحص في الخلفية، فإخفاء الزر في الواجهة لا يكفي.</li>
+</ul>
+<h3>تعديل جداول قاعدة البيانات</h3>
+<p>بعد تعديل <code>Models.cs</code> أوقف النظام، ثم أنشئ ملف ترقية باسم إنجليزي يصف التعديل:</p>
+<pre dir="ltr"><code>cd api
+dotnet tool restore
+dotnet ef migrations add AddRoomNotes --project Housing.Api</code></pre>
+<p>ارفع ملفات <code>Migrations</code> مع تعديلك. تُطبق تلقائيا عند زملائك في التشغيل التالي. لا تعدل ملف ترقية سبق رفعه، ولا ينشئ اثنان ترقية في الوقت نفسه.</p>
+</section>
+
+<section id="team">
+<h2>العمل المشترك على <span dir="ltr">GitHub</span></h2>
+<p>المستودع عام: أي شخص يرى الملفات، ولا يعدلها إلا من أضافه صاحب المستودع من <span dir="ltr">Settings ← Collaborators</span>. الجميع يعمل على الفرع <code>main</code>، وكل تعديل يُرفع يُعتمد مباشرة دون موافقة أحد.</p>
+<h3>خطوات كل تعديل</h3>
+<p>اطلبها من وكيل الذكاء الاصطناعي، أو نفّذ أوامرها بنفسك:</p>
+<ol>
+<li><strong>اسحب آخر نسخة</strong> قبل أن تبدأ: <code>git pull --rebase</code></li>
+<li><strong>عدّل،</strong> ثم احفظ التعديل: <code>git add .</code> ثم <code>git commit -m "وصف التعديل"</code></li>
+<li><strong>اسحب مرة ثانية</strong> لأخذ ما رفعه زملاؤك: <code>git pull --rebase</code></li>
+<li><strong>شغّل الاختبارات</strong> وجرب الموقع. لا ترفع إذا فشل شيء، لأن الخطأ يصل إلى الجميع.</li>
+<li><strong>ارفع:</strong> <code>git push</code>. في أول مرة يفتح المتصفح لتسجل دخولك.</li>
+</ol>
+<h3>هل تتلخبط التعديلات؟</h3>
+<ul>
+<li><strong>ملفات مختلفة، أو أماكن مختلفة في الملف نفسه:</strong> يدمجها <span dir="ltr">Git</span> تلقائيا.</li>
+<li><strong>السطر نفسه:</strong> يتوقف <span dir="ltr">Git</span> ويعرض التعديلين لتختار، ولا يمسح شيئا من نفسه.</li>
+<li><strong>زميل رفع قبلك:</strong> يرفض <span dir="ltr">GitHub</span> رفعك حتى تسحب تعديله أولا.</li>
+<li><strong>تعديل عطّل الموقع:</strong> يُتراجع عنه بـ<code>git revert</code> ويبقى كل شيء في السجل.</li>
+</ul>
+<div class="note warn"><p><strong>لا ترفع ملفات المشروع بالسحب إلى موقع <span dir="ltr">GitHub</span>.</strong> الموقع يستبدل الملف كاملا بلا مقارنة، فقد يمسح تعديل زميلك. استخدم الموقع لمشاهدة الملفات والتعديلات والسجل.</p></div>
+<h3>لأن المستودع عام</h3>
+<ul>
+<li>لا ترفع بيانات طلاب حقيقية، أو صورا شخصية، أو كلمات مرور لخدمات على الإنترنت. حذف الملف لاحقا لا يمحوه من السجل.</li>
+<li>فعّل <span dir="ltr">Keep my email addresses private</span> من <span dir="ltr">Settings ← Emails</span> في حسابك، واطلب من الوكيل استخدام البريد المخفي في <span dir="ltr">Git</span>، حتى لا يظهر بريدك.</li>
+<li>أخبروا بعضكم بمن يعمل على أي جزء. <code>Unit.tsx</code> و<code>StaffApi.cs</code> كبيران وأكثر عرضة للتعارض.</li>
+</ul>
+</section>
+
+<section id="vercel">
+<h2>عرض الموقع على <span dir="ltr">Vercel</span></h2>
+<div class="note warn"><p><strong>الحالة:</strong> لم يُجهز بعد. ينقص المشروع ملف <code>Dockerfile</code> وإعداداته. ما يلي هو الطريقة المقترحة بعد قراءة توثيق <span dir="ltr">Vercel</span> في 30 ديسمبر 2026، ولم تُجرب.</p></div>
+<p>الهدف: <span dir="ltr">GitHub</span> لتبادل الكود، و<span dir="ltr">Vercel</span> لعرض آخر نسخة من <code>main</code> على رابط ثابت.</p>
+<ol>
+<li>إضافة <code>Dockerfile</code> يبني الواجهة والخلفية معا. تشغيل الحاويات في <span dir="ltr">Vercel</span> ميزة تجريبية متاحة للخطة المجانية.</li>
+<li>ربط المستودع من <span dir="ltr">Add New ← Project</span>.</li>
+<li>إضافة قاعدة بيانات <span dir="ltr">Neon</span> من متجر <span dir="ltr">Vercel</span>، لأنه لا يحفظ قاعدة بيانات بنفسه.</li>
+<li>بعدها يحدّث كل رفع إلى <code>main</code> الموقع تلقائيا.</li>
+</ol>
+<h3>حدود الخطة المجانية</h3>
+<ul>
+<li><strong>تعديلات الزملاء:</strong> شرط أن يكون التعديل من صاحب حساب <span dir="ltr">Vercel</span> يخص المستودع الخاص، فالمتوقع أن تظهر تعديلات الجميع هنا. نتأكد من ذلك بأول تعديل يرفعه زميل.</li>
+<li><strong>حجم الطلب 4.5 ميجابايت:</strong> الصور يصغرها الموقع قبل إرسالها، لكن إيصال <span dir="ltr">PDF</span> الأكبر من نحو 3 ميجابايت سيُرفض هناك.</li>
+<li><strong>أول فتح أبطأ،</strong> لأن الخادم يتوقف بعد 5 دقائق بلا زيارات.</li>
+<li><strong>الموقع مفتوح لمن معه الرابط،</strong> وأي زائر يستطيع الدخول كمدير وتعديل البيانات الوهمية. مقبول للتجربة فقط.</li>
+</ul>
+<p>كلمة مرور قاعدة <span dir="ltr">Neon</span> لا تُكتب هنا ولا في الكود، بخلاف القاعدة المحلية، لأنها متاحة من الإنترنت. مكانها إعدادات <span dir="ltr">Vercel</span>.</p>
+</section>
+
+<section id="problem">
+<h2>المشكلة: من الوضع الحالي إلى المقترح</h2>
+<div class="tbl"><table>
+<thead><tr><th>العملية</th><th>الوضع الحالي</th><th>في النظام الجديد</th></tr></thead>
+<tbody>
+<tr><th>دفع الإيجار</th><td>تحويل إلى حساب صندوق الطالب ثم طباعة الإيصال</td><td>فاتورة برقم خاص بكل طالب، والسداد يُسجل على حسابه</td></tr>
+<tr><th>إثبات القيد</th><td>طباعة السجل الأكاديمي وتسليمه</td><td>قراءة حالة القيد آليا من نظام الجامعة</td></tr>
+<tr><th>اعتماد التجديد</th><td>زيارة المشرف والتوقيع على ورقة، مرتين في السنة</td><td>اعتماد آلي عند اكتمال الشروط، مع إقرار إلكتروني وإثبات تجديد</td></tr>
+<tr><th>متابعة المتأخرين</th><td>مطابقة الأوراق يدويا</td><td>قائمة محدثة بمن جدد ومن لم يجدد، مع تذكير آلي</td></tr>
+<tr><th>الصيانة والشكاوى</th><td>لا توجد متابعة رقمية واضحة</td><td>بلاغ برقم وصورة وأولوية وحالة يتابعها الطالب</td></tr>
+<tr><th>الغرف الشاغرة</th><td>صعوبة معرفة من تخرج أو أخلى أو سكن حديثا</td><td>خريطة إشغال لكل وحدة ودور وغرفة</td></tr>
+<tr><th>بطاقات الأبواب</th><td>بطاقات مبرمجة مثل الفنادق، ولا نعرف كيف تُسجل عهدتها</td><td>كل بطاقة مسجلة باسم ساكنها من التسليم حتى الإلغاء</td></tr>
+</tbody></table></div>
+<p class="cap">وصف الوضع الحالي مبني على تجربة الطالب، ويحتاج تأكيدا من إدارة السكن في مقابلات المرحلة الأولى.</p>
+</section>
+
+<section id="users">
+<h2>المستخدمون والصلاحيات</h2>
+<div class="tbl"><table>
+<thead><tr><th>الدور</th><th>ما يفعله</th><th>ما يراه</th></tr></thead>
+<tbody>
+<tr><th>الطالب</th><td>يجدد، ويسدد، ويرفع بلاغ صيانة أو شكوى، ويطلب الإخلاء. لا يستطيع طلب سكن جديد</td><td>بياناته وطلباته فقط</td></tr>
+<tr><th>مشرف الوحدة</th><td>يسلم الساكن الجديد غرفته وبطاقته، ويوثق الإخلاء، ويراجع الاستثناءات، ويوجه البلاغات</td><td>طلاب وحدته وغرفها ومؤشراتها</td></tr>
+<tr><th>إدارة السكن</th><td>تمنح السكن، وتفتح فترة التجديد، وتحدد الرسوم والشروط، وتوزع الغرف</td><td>كل الوحدات والتقارير المقارنة</td></tr>
+<tr><th>فريق الصيانة</th><td>يستلم البلاغ ويحدث حالته ويرفق صورة الإنجاز</td><td>البلاغات المسندة إليه وموقعها</td></tr>
+<tr><th>صندوق الطالب</th><td>يطابق المدفوعات، ويعالج الفروق، ويصرف التأمين المسترد</td><td>الفواتير والمدفوعات فقط</td></tr>
+<tr><th>مدير النظام</th><td>يدير الأدوار والإعدادات</td><td>الإعدادات وسجل العمليات</td></tr>
+</tbody></table></div>
+<p>الشكوى ضد مشرف تذهب مباشرة إلى إدارة السكن ولا تظهر له، وإلا فلن يستخدمها الطلاب.</p>
+</section>
+
+<section id="renewal">
+<h2>الرسوم والتجديد</h2>
+<div class="tbl"><table>
+<thead><tr><th>البند</th><th>المبلغ</th><th>متى يُدفع</th><th>من يدفعه</th></tr></thead>
+<tbody>
+<tr><th>رسوم السكن</th><td>1000 ريال</td><td>كل ترم، والسنة ترمان</td><td>كل ساكن</td></tr>
+<tr><th>التأمين</th><td>500 ريال، مسترد بعد التخرج</td><td>مرة واحدة عند دخول السكن</td><td>الطالب الجديد</td></tr>
+</tbody></table></div>
+<p>يدفع الطالب الجديد <strong>1500 ريال</strong> في أول ترم، ثم <strong>1000 ريال</strong> في كل ترم بعده. يُسجل التأمين منفصلا عن الرسوم لأنه مبلغ مستحق للطالب وليس إيرادا. والمبالغ إعدادات تعدلها الإدارة لكل ترم دون تعديل البرنامج.</p>
+<h3>منح السكن للطالب الجديد</h3>
+<p>السكن يُمنح من الإدارة فقط ولا يُطلب من الخدمة. يضغط الطالب مربع «إدارة السكن» في البوابة، ويدخل بحسابه الجامعي، فيظهر له أحد أمرين: بيانات سكنه المسجل، أو رسالة بأنه لا يوجد سكن مسجل باسمه.</p>
+<ol class="flow">
+<li><small>1. الإدارة</small><b>منح السكن</b>البحث بالرقم الجامعي، ثم اختيار سرير شاغر وحجزه.</li>
+<li><small>2. الطالب</small><b>الاطلاع</b>يدخل بحسابه الجامعي فيرى السكن والفاتورة.</li>
+<li><small>3. الطالب</small><b>السداد</b>1000 رسوم و500 تأمين، في فاتورة ببندين.</li>
+<li><small>4. المشرف</small><b>التسليم</b>برمجة بطاقة الباب وتوثيق حالة الغرفة.</li>
+<li><small>5. آلي</small><b>ساكن</b>يتحول السرير إلى مشغول ويظهر السكن في حساب الطالب.</li>
+</ol>
+<h3>تجديد الساكن الحالي كل ترم</h3>
+<ol class="flow">
+<li><small>1. الإدارة</small><b>فتح الفترة</b>تحديد الترم والرسوم وآخر موعد، فيصل إشعار لكل ساكن.</li>
+<li><small>2. آلي</small><b>فحص الأهلية</b>قراءة القيد والحالة الأكاديمية وأي التزامات سابقة.</li>
+<li><small>3. الطالب</small><b>الإقرار والسداد</b>مراجعة بياناته، والموافقة على اللائحة، وسداد الفاتورة.</li>
+<li><small>4. آلي</small><b>المطابقة</b>ربط الدفعة برقم الفاتورة والمبلغ.</li>
+<li><small>5. آلي</small><b>الاعتماد</b>تمديد السكن وإصدار إثبات يمكن التحقق منه برمز.</li>
+</ol>
+<h3>الحالات التي تصل إلى المشرف أو الإدارة</h3>
+<ul>
+<li>طالب متوقع تخرجه هذا الترم.</li>
+<li>مبلغ ناقص أو زائد، أو دفعة بلا صاحب معروف.</li>
+<li>طلب إعفاء أو تقسيط أو تمديد مهلة.</li>
+<li>طالب لم يجدد بعد انتهاء المهلة. يُنبه النظام ولا يلغي السكن تلقائيا، فالقرار للإدارة.</li>
+</ul>
+<p><strong>التأجيل والاعتذار:</strong> من أجل الترم أو اعتذر عنه يُسحب سكنه. لا يستطيع التجديد، ويتحول إلى «بانتظار الإخلاء» حتى يستلم المشرف الغرفة.</p>
+<h3>السداد على خطوتين</h3>
+<div class="tbl"><table>
+<thead><tr><th>الخطوة</th><th>الطريقة</th><th>متى</th></tr></thead>
+<tbody>
+<tr><th>انتقالية</th><td>يحول الطالب كالمعتاد ويرفع الإيصال ورقم العملية. يطابقه الصندوق مع كشف البنك، ويرفض النظام أي رقم عملية مكرر.</td><td>التشغيل التجريبي</td></tr>
+<tr><th>مستهدفة</th><td>فاتورة سداد أو بوابة دفع معتمدة لدى الجامعة، ويصل تأكيد الدفع إلى النظام مباشرة.</td><td>بعد موافقة الجهة المالية</td></tr>
+</tbody></table></div>
+<h3>استرداد التأمين</h3>
+<ol class="flow">
+<li><small>1. آلي</small><b>التخرج</b>تصل حالة التخرج فيبدأ طلب الإخلاء.</li>
+<li><small>2. المشرف</small><b>فحص الغرفة</b>مقارنة حالتها بمحضر الاستلام.</li>
+<li><small>3. المشرف</small><b>إعادة البطاقة</b>استلامها وإلغاء برمجتها.</li>
+<li><small>4. الصندوق</small><b>الصرف</b>مراجعة الالتزامات ثم تحويل 500 ريال.</li>
+<li><small>5. آلي</small><b>الإغلاق</b>إشعار الطالب وحفظ مرجع التحويل.</li>
+</ol>
+<p>يبقى طلب الاسترداد ظاهرا للصندوق وللطالب حتى يُصرف، فلا يضيع حق طالب غادر الجامعة. سياسة الخصم عند وجود تلفيات تحددها الإدارة.</p>
+<div class="note warn"><p><strong>تنبيه:</strong> صورة الإيصال وحدها ليست دليل سداد لأنها قابلة للتعديل. لا يُعتمد التجديد إلا بعد المطابقة مع كشف البنك أو وصول تأكيد الدفع.</p></div>
+</section>
+
+<section id="rooms">
+<h2>إدارة الغرف والإشغال</h2>
+<p>التسلسل: وحدة سكنية، ثم دور، ثم غرفة، ثم سريران في كل غرفة. لذلك تظهر الغرفة بإحدى أربع حالات:</p>
+<ul>
+<li><strong>فارغة:</strong> السريران شاغران.</li>
+<li><strong>نصف مشغولة:</strong> فيها ساكن واحد وسرير شاغر. هذه الشواغر هي الأسهل ضياعا في المتابعة اليدوية.</li>
+<li><strong>مكتملة:</strong> فيها طالبان.</li>
+<li><strong>خارج الخدمة:</strong> الغرفة كاملة لا تصلح للسكن، مثل وجود تسريب. لا يُسكن فيها أحد حتى يعيدها المشرف للخدمة.</li>
+</ul>
+<p>عند وجود حجز أو إخلاء تظهر حالة السرير نفسه داخل الغرفة.</p>
+<div class="tbl"><table>
+<thead><tr><th>حالة السرير</th><th>المعنى</th><th>كيف ينتقل إليها</th></tr></thead>
+<tbody>
+<tr><th>شاغر</th><td>جاهز للتسكين</td><td>بعد فحص الغرفة واستلام البطاقة وإلغائها</td></tr>
+<tr><th>محجوز</th><td>مخصص لطالب لم يستلم بعد</td><td>عند التخصيص، وينتهي الحجز بمهلة</td></tr>
+<tr><th>مشغول</th><td>الطالب ساكن فعليا</td><td>عند تسليم البطاقة وتوثيق الاستلام</td></tr>
+<tr><th>بانتظار الإخلاء</th><td>تخرج الطالب أو انسحب أو طلب المغادرة</td><td>آليا من الحالة الأكاديمية أو بطلب الطالب</td></tr>
+</tbody></table></div>
+<div class="note"><p><strong>قاعدة أساسية:</strong> تخرج الطالب لا يعني أن السرير أصبح شاغرا. يتحول إلى «بانتظار الإخلاء»، ثم يصبح شاغرا بعد أن يوثق المشرف خروج الطالب وإعادة البطاقة وحالة الغرفة.</p></div>
+<h3>بطاقات الأبواب</h3>
+<p>كل باب يعمل ببطاقة مبرمجة، ولكل ساكن بطاقته. يسجل النظام رقم البطاقة وصاحبها وغرفتها وتاريخ تسليمها وحالتها: فعالة، أو مفقودة، أو ملغاة.</p>
+<ul>
+<li><strong>فقدان البطاقة:</strong> يبلغ الطالب من حسابه، فيصل تنبيه عاجل للمشرف لإلغائها وإصدار بديلة.</li>
+<li><strong>النقل والتبديل:</strong> ينقل المشرف الساكن إلى سرير شاغر أو يبدله مع ساكن آخر في الوحدة نفسها، بعد إعادة برمجة البطاقات على الغرف الجديدة.</li>
+<li><strong>الإخلاء:</strong> لا يكتمل قبل إلغاء البطاقة القديمة.</li>
+<li><strong>النسخة الأولى:</strong> تبقى البرمجة على جهاز الأقفال الحالي، ويسجل المشرف العملية في النظام. تسجيل الإلغاء وحده لا يوقف البطاقة عن فتح الباب.</li>
+<li><strong>لاحقا:</strong> ربط مباشر بنظام الأقفال إذا كان المورد يوفر واجهة برمجية.</li>
+</ul>
+<h3>صفحة الغرفة</h3>
+<p>تعرض السريرين وساكنيهما، وبطاقات الباب، وسجل السكن السابق، والأثاث وحالته عند الاستلام والتسليم، وكل بلاغات الصيانة السابقة.</p>
+</section>
+
+<section id="maint">
+<h2>الصيانة والشكاوى</h2>
+<p>يختار الطالب نوع العطل ويصفه ويرفق صورة. يعرف النظام غرفته من حسابه، ويمكنه اختيار مرفق مشترك مثل دورة المياه أو المصعد.</p>
+<ol class="flow">
+<li><b>جديد</b>رقم بلاغ وتنبيه إن وُجد بلاغ مشابه مفتوح.</li>
+<li><b>مُسند</b>تحديد الأولوية والفني.</li>
+<li><b>قيد التنفيذ</b>أو «بانتظار قطعة» مع ذكر السبب.</li>
+<li><b>منجز</b>صورة أو ملاحظة من الفني.</li>
+<li><b>مغلق</b>بتأكيد الطالب أو المشرف.</li>
+</ol>
+<div class="tbl"><table>
+<thead><tr><th>الأولوية</th><th>أمثلة</th><th>كيف تظهر للإدارة</th></tr></thead>
+<tbody>
+<tr><th>طارئة</th><td>تماس كهربائي، تسرب كبير، قفل باب لا يفتح</td><td>أعلى القائمة مع تنبيه مباشر</td></tr>
+<tr><th>عالية</th><td>تكييف، سخان، انقطاع ماء</td><td>بعد الطارئة</td></tr>
+<tr><th>عادية</th><td>أثاث، إضاءة، دهان</td><td>حسب الأقدمية</td></tr>
+</tbody></table></div>
+<p>يقترح النظام الأولوية من نوع العطل، ويستطيع المشرف تعديلها. لا توجد مهل محددة في هذه النسخة، لكن النظام يسجل وقت كل خطوة حتى تتوفر بيانات فعلية إذا أرادت الإدارة تحديد مهل لاحقا.</p>
+<h3>الشكاوى</h3>
+<p>مسار منفصل عن الصيانة: يختار الطالب نوع الشكوى ويصفها ويتابع الرد عليها. تصل الشكوى إلى المشرف، إلا إذا كانت ضده أو طلب الطالب السرية، فتصل إلى إدارة السكن فقط.</p>
+</section>
+
+<section id="stats">
+<h2>لوحة الإحصائيات</h2>
+<div class="tbl"><table>
+<thead><tr><th>المؤشر</th><th>طريقة الحساب</th><th>القرار الذي يخدمه</th></tr></thead>
+<tbody>
+<tr><th>نسبة التجديد</th><td>المجددون ÷ المطالبون بالتجديد</td><td>توجيه التذكير والمتابعة</td></tr>
+<tr><th>الرسوم المحصلة</th><td>المجددون المسددون × 1000 ريال، مقارنة بالمتوقع</td><td>متابعة التحصيل مع الصندوق</td></tr>
+<tr><th>رصيد التأمين</th><td>التأمينات المحفوظة، والمستحق صرفها للخريجين</td><td>صرف المستحقات دون تأخير</td></tr>
+<tr><th>الغرف نصف المشغولة</th><td>غرف فيها ساكن واحد وسرير شاغر</td><td>تسكين الجدد قبل فتح غرف فارغة</td></tr>
+<tr><th>نسبة الإشغال</th><td>الأسرّة المشغولة ÷ الأسرّة الصالحة للسكن</td><td>عدد من يمكن قبولهم</td></tr>
+<tr><th>معدل البلاغات</th><td>بلاغات الشهر لكل 100 ساكن</td><td>كشف الوحدات ذات المشكلات</td></tr>
+<tr><th>البلاغات المتكررة</th><td>نفس العطل في نفس المكان خلال 90 يوما</td><td>استبدال بدل إصلاح متكرر</td></tr>
+<tr><th>البلاغات حسب الأولوية</th><td>عدد المفتوح من الطارئ والعالي والعادي</td><td>توجيه فريق الصيانة</td></tr>
+<tr><th>التخصصات والجنسيات</th><td>نسب مجمعة لكل وحدة</td><td>التوزيع والتخطيط للأنشطة</td></tr>
+<tr><th>الإخلاء المتوقع</th><td>المتوقع تخرجهم هذا الترم</td><td>تجهيز الغرف مبكرا</td></tr>
+</tbody></table></div>
+<p>مقارنة الوحدات تكون بالمعدل لكل 100 ساكن لا بعدد البلاغات، لأن الوحدة الأكبر سترفع بلاغات أكثر حتى لو كانت حالتها جيدة. وارتفاع المعدل إشارة للفحص وليس حكما نهائيا.</p>
+<h3>تصور أولي للشاشات</h3>
+<div class="mocks">
+<div class="phone" role="img" aria-label="تصور لشاشة تجديد السكن في جوال الطالب">
+<h4>تجديد السكن</h4>
+<div class="kv"><span>الترم</span><b>الثاني</b></div>
+<div class="kv"><span>السكن</span><b>وحدة 5، غرفة 214</b></div>
+<div class="kv"><span>القيد</span><span class="ok">منتظم ✓</span></div>
+<div class="kv"><span>التزامات سابقة</span><span class="ok">لا يوجد ✓</span></div>
+<div class="kv"><span>الرسوم</span><b>1000 ريال</b></div>
+<div class="kv"><span>السداد</span><span class="no">لم يُسدد</span></div>
+<div class="kv"><span>آخر موعد</span><b>بعد 9 أيام</b></div>
+<div class="btn">متابعة إلى السداد</div>
+</div>
+<div class="desk" role="img" aria-label="تصور للوحة مشرف الوحدة السكنية">
+<h4>الوحدة 5</h4>
+<div class="stats"><div>التجديد<b>82%</b></div><div>الإشغال<b>94%</b></div><div>أسرّة شاغرة<b>11</b></div><div>بلاغات طارئة<b>2</b></div></div>
+<p style="margin:0 0 12px">الغرف: 92، منها 84 مكتملة، و5 نصف مشغولة، و3 فارغة.</p>
+<b>بلاغات الصيانة لكل 100 ساكن هذا الشهر</b>
+<div class="bar"><span>الوحدة 3</span><i style="width:29%"></i><span>6</span></div>
+<div class="bar"><span>الوحدة 4</span><i style="width:38%"></i><span>8</span></div>
+<div class="bar"><span>الوحدة 5</span><i class="hi" style="width:100%"></i><span>21</span></div>
+<div class="bar"><span>الوحدة 6</span><i style="width:33%"></i><span>7</span></div>
+<p style="margin:10px 0 0">أكثر الأعطال في الوحدة 5: التكييف، وأغلبها في الدور الثاني.</p>
+</div>
+</div>
+<p class="cap">كل الأرقام في التصور توضيحية وليست بيانات حقيقية.</p>
+</section>
+
+<section id="tech">
+<h2>التقنية والدمج مع أنظمة الجامعة</h2>
+<p>يعتمد هذا القسم على فحص البوابة بحساب طالب في 29 ديسمبر 2026، وعلى فحص الواجهات العامة. لم يُشاهد أي نظام من الداخل، فيجب تأكيد النتائج مع تقنية المعلومات.</p>
+<div class="tbl"><table>
+<thead><tr><th>ما ظهر</th><th>أثره على المشروع</th></tr></thead>
+<tbody>
+<tr><td>البوابة <code>eservices.iu.edu.sa</code> مربعات تفتح أنظمة مستقلة، وكل نظام له رابطه</td><td>نظام السكن تطبيق مستقل يُضاف له مربع، ولا نحتاج تعديل كود البوابة</td></tr>
+<tr><td>المركز الطبي والسجل المهاري تحت <code>services.iu.edu.sa</code>، وهو خادم <span dir="ltr">IIS</span> مع <span dir="ltr">ASP.NET</span></td><td>العنوان المنطقي هو <code>services.iu.edu.sa/housing</code>، وبناء الخلفية بـ<span dir="ltr">ASP.NET Core</span> يناسب هذا الخادم</td></tr>
+<tr><td>الدخول الموحد <code>sso.iu.edu.sa</code> يعمل بمعيار <span dir="ltr">OpenID Connect</span>، وبعض الأنظمة ما زالت تدخل عبر <span dir="ltr">CAS</span></td><td>نستخدم <span dir="ltr">OpenID Connect</span> لأنه معيار حديث، ولا نخزن كلمات مرور</td></tr>
+<tr><td>الدخول الموحد لا يعلن عن الرقم الجامعي أو البريد أو الكلية أو الجنسية</td><td>نحتاج مصدرا أكاديميا لها، وهي لازمة للأهلية والإحصائيات</td></tr>
+<tr><td>البحث عن «سكن» و«إسكان» في دليل الخدمات لا يعطي نتائج</td><td>لا توجد خدمة سكن معلنة للطلاب، وقد يوجد نظام داخلي للموظفين</td></tr>
+<tr><td><code>eduportal.iu.edu.sa</code> يعمل على خادم <span dir="ltr">Oracle HTTP Server</span></td><td>قد تكون البيانات الأكاديمية في بيئة أوراكل، فنربطها بواجهة برمجية لا باتصال مباشر بقاعدة البيانات</td></tr>
+<tr><td>تطبيق الجامعة يقدم الهوية الرقمية وحجز وجبات المطعم وتصاريح السيارات والنفاذ الوطني</td><td>السكن خدمة إضافية مشابهة لخدمات موجودة. تقنية بناء التطبيق غير معروفة لنا</td></tr>
+</tbody></table></div>
+
+<h3>القرار: واجهة ويب واحدة للموقع والتطبيق</h3>
+<div class="arch">
+<div class="row"><div><b>بوابة الخدمات</b><br>مربع «إدارة السكن»</div><div><b>تطبيق الجوال</b><br>نافذة ويب داخلية WebView</div><div><b>لوحة الإدارة</b><br>متصفح المكتب</div></div>
+<div class="dn">↓ واجهة واحدة متجاوبة: React و TypeScript</div>
+<div class="core"><b>نظام السكن: ASP.NET Core Web API</b><br>التجديد، الغرف، الصيانة، الشكاوى، التقارير، الصلاحيات</div>
+<div class="dn">↓ نقاط ربط قابلة للاستبدال</div>
+<div class="row"><div>الدخول الموحد OpenID Connect</div><div>النظام الأكاديمي</div><div>صندوق الطالب والدفع</div><div>الإشعارات</div><div>أقفال الأبواب</div></div>
+</div>
+<div class="tbl"><table>
+<thead><tr><th>الجزء</th><th>الاختيار</th><th>السبب</th></tr></thead>
+<tbody>
+<tr><th>الخلفية</th><td><span dir="ltr">ASP.NET Core</span> بإصدار طويل الدعم</td><td>الأقرب لخوادم الجامعة، فيسهل على فريقها تشغيلها وصيانتها</td></tr>
+<tr><th>الواجهة</th><td><span dir="ltr">React + TypeScript</span>، عربي وإنجليزي</td><td>تعمل في المتصفح وداخل التطبيق أيا كانت تقنيته، والإنجليزية ضرورية للطلاب الدوليين</td></tr>
+<tr><th>التصميم</th><td>ألوان البوابة وخطها ونمط بطاقاتها، مع الالتزام بكود المنصات</td><td>يشعر الطالب أنه داخل نفس المنظومة. نطلب من الجامعة نسخة ثابتة من مكتبة تصميمها</td></tr>
+<tr><th>قاعدة البيانات</th><td><span dir="ltr">PostgreSQL</span> مع <span dir="ltr">EF Core</span></td><td>قيودها تمنع تسكين طالبين في سرير واحد. إن اشترطت الجامعة <span dir="ltr">SQL Server</span> أو أوراكل يُعاد بناء هذا القيد بطريقة أخرى</td></tr>
+<tr><th>البنية</th><td>تطبيق واحد مقسم إلى وحدات</td><td>أسهل في التسليم والتشغيل من خدمات مصغرة كثيرة</td></tr>
+</tbody></table></div>
+<p><strong>لماذا ليس <span dir="ltr">Next.js</span> ؟</strong> يصلح تقنيا، والبوابة لا تمنعه. لكن هدفنا أن تتسلم الجامعة النظام وتصونه، وخادم الخدمات الأقرب لنا يعمل بتقنية <span dir="ltr">ASP.NET</span>. إذا كان فريقك يتقن <span dir="ltr">Next.js</span> فقط ولم تشترط الجامعة تقنية، يصبح خيارا معقولا.</p>
+<p><strong>لماذا ليس <span dir="ltr">Flutter</span>؟</strong> ممتاز للتطبيقات المستقلة، لكن دمج شاشاته داخل تطبيق قائم يعتمد على تقنية ذلك التطبيق، ونسخته للويب أصعب دمجا في البوابة. إذا أكدت الجامعة أن تطبيقها مبني به، يمكن بناء شاشات الطالب لاحقا بـ<span dir="ltr">Flutter</span> على نفس الخلفية.</p>
+<p><strong>ولماذا ليس منصة مستقلة؟</strong> أعلنت هيئة الحكومة الرقمية في يوليو 2025 دمج وإغلاق 267 منصة حكومية. تقديم المشروع كخدمة داخل أنظمة الجامعة أقرب لهذا التوجه.</p>
+
+<h3>مستويات الدمج</h3>
+<div class="tbl"><table>
+<thead><tr><th>المستوى</th><th>ما يتحقق</th><th>يحتاج موافقة؟</th></tr></thead>
+<tbody>
+<tr><th>0</th><td>نظام كامل ببيانات وهمية ودخول تجريبي محلي، ومربع تجريبي للعرض</td><td>لا</td></tr>
+<tr><th>1</th><td>مربع «إدارة السكن» في البوابة، وخدمات التجديد والصيانة في الدليل</td><td>نعم</td></tr>
+<tr><th>2</th><td>الدخول بالحساب الجامعي</td><td>نعم</td></tr>
+<tr><th>3</th><td>بيانات الطالب من النظام الأكاديمي</td><td>نعم، والأصعب غالبا</td></tr>
+<tr><th>4</th><td>الدفع والإشعارات وتطبيق الجوال</td><td>نعم</td></tr>
+</tbody></table></div>
+<p>المستوى 0 يكفي لعرض المشروع كاملا، فلا نربط موعد التسليم بالموافقات.</p>
+<h3>ما نحتاجه من الجامعة للدمج</h3>
+<div class="tbl"><table>
+<thead><tr><th>الربط</th><th>البيانات أو الإجراء</th><th>البديل حتى يتوفر</th></tr></thead>
+<tbody>
+<tr><th>الدخول الموحد</th><td>تسجيل النظام والحصول على <code>client_id</code>، ومعرفة الحقل الذي يحمل الرقم الجامعي</td><td>خادم دخول محلي <span dir="ltr">Keycloak</span> بمستخدمين وهميين</td></tr>
+<tr><th>الدخول من التطبيق</th><td>طريقة آمنة تتفق عليها الجامعة حتى لا يدخل الطالب مرتين</td><td>صفحة الدخول المعتادة</td></tr>
+<tr><th>النظام الأكاديمي</th><td>قراءة فقط: الرقم الجامعي، الاسم، التخصص، الجنسية، حالة القيد، التخرج المتوقع</td><td>بيانات وهمية، ثم ملف دوري معتمد</td></tr>
+<tr><th>المالية</th><td>إصدار فاتورة واستقبال تأكيد السداد</td><td>كشف بنكي يرفعه الصندوق</td></tr>
+<tr><th>الإشعارات</th><td>إشعارات التطبيق والبريد والرسائل النصية</td><td>إشعارات داخل النظام</td></tr>
+<tr><th>أقفال الأبواب</th><td>اسم المورد، وهل يوفر واجهة لإصدار البطاقات وإلغائها</td><td>تسجيل يدوي من المشرف</td></tr>
+</tbody></table></div>
+
+<h3>البيانات الأساسية</h3>
+<ul>
+<li><strong>السكن:</strong> وحدة، دور، غرفة، سريران لكل غرفة، أثاث، بطاقات أبواب.</li>
+<li><strong>التسكين:</strong> الطالب والسرير وتاريخ البداية والنهاية. لا يُحذف السجل القديم، وتمنع قاعدة البيانات تسكين طالبين في سرير واحد في الوقت نفسه.</li>
+<li><strong>المالية:</strong> فترة التجديد، الطلب، الفاتورة وبنودها، الدفعة، التأمين واسترداده.</li>
+<li><strong>الخدمات:</strong> بلاغ صيانة، شكوى، طلب نقل، طلب إخلاء، مرفقات.</li>
+<li><strong>الرقابة:</strong> من عدّل ماذا ومتى، لكل عملية إدارية ومالية.</li>
+</ul>
+</section>
+
+<section id="privacy">
+<h2>الخصوصية والأمان</h2>
+<ul>
+<li><strong>لا بيانات طلاب حقيقية</strong> في النموذج الأولي. يبدأ استخدامها بعد موافقة مكتوبة من الجامعة.</li>
+<li>التشغيل الفعلي على خوادم الجامعة أو استضافة تعتمدها داخل المملكة.</li>
+<li>الصلاحية تُفحص في الخادم لكل طلب، فلا يستطيع مشرف قراءة وحدة أخرى بتغيير الرابط.</li>
+<li>الجنسيات والتخصصات تظهر كنسب مجمعة، وتُدمج الفئات الأقل من 5 طلاب في «أخرى» حتى لا يُعرف طالب بعينه. ولا تُستخدم الجنسية لتقييم الوحدات أو الطلاب.</li>
+<li>المرفقات تُفحص، ولا تُفتح إلا لمن له صلاحية، وتُحذف بعد مدة حفظ تحددها الجامعة.</li>
+<li>خطة للتعامل مع التسرب، إذ تذكر مصادر قانونية أن إبلاغ سدايا يكون خلال 72 ساعة وفق نظام حماية البيانات الشخصية. يراجع التفاصيل مختص الجامعة.</li>
+</ul>
+</section>
+
+<section id="phases">
+<h2>مراحل التنفيذ</h2>
+<p>المدد تقدير لفريق من 3 إلى 4 طلاب بدوام جزئي، وتُعدل حسب الفريق الفعلي. مدة المرحلة الأخيرة تعتمد على موافقات الجامعة.</p>
+<div class="tbl"><table>
+<thead><tr><th>المرحلة</th><th>المدة</th><th>العمل</th><th>تنتهي عندما</th></tr></thead>
+<tbody>
+<tr><th>1. التحقق</th><td>أسبوعان</td><td>مقابلة 3 مشرفين و10 طلاب وصندوق الطالب، وجمع النماذج الورقية واللائحة</td><td>تُعتمد خطوات التجديد وشروطه</td></tr>
+<tr><th>2. التصميم</th><td>أسبوعان</td><td>نموذج شاشات قابل للنقر وتصميم قاعدة البيانات</td><td>يكمل 5 طلاب التجديد في النموذج دون مساعدة</td></tr>
+<tr><th>3. النسخة الأولى</th><td>6 أسابيع</td><td>الدخول والأدوار، الغرف والتسكين والبطاقات، الرسوم والتجديد، الصيانة والشكاوى، الإحصائيات</td><td>تعمل الدورة كاملة ببيانات وهمية</td></tr>
+<tr><th>4. الاختبار والعرض</th><td>أسبوعان</td><td>اختبار الصلاحيات والأحمال، وتجهيز عرض العمادة</td><td>لا توجد أخطاء حرجة، والعرض جاهز</td></tr>
+<tr><th>5. التجربة</th><td>ترم واحد</td><td>وحدة سكنية واحدة، مع إبقاء الورق كاحتياط</td><td>تتحقق مؤشرات النجاح أدناه</td></tr>
+<tr><th>6. الدمج والتوسع</th><td>حسب الجامعة</td><td>الربط الأكاديمي والمالي والتطبيق، ثم بقية الوحدات</td><td>تعتمده تقنية المعلومات رسميا</td></tr>
+</tbody></table></div>
+<div class="two">
+<div><h3>ضمن النسخة الأولى</h3><ul><li>منح السكن من الإدارة، والتجديد مع مطابقة السداد</li><li>التأمين واسترداده</li><li>التسكين والإخلاء والشواغر</li><li>سجل بطاقات الأبواب</li><li>بلاغات الصيانة بثلاث أولويات، والشكاوى</li><li>من جدد ومن لم يجدد</li><li>إحصائيات الوحدة، ومنها التخصصات والجنسيات</li></ul></div>
+<div><h3>مؤجل عمدا</h3><ul><li>طلب النقل من حساب الطالب، والنقل بين الوحدات</li><li>الربط المباشر بنظام الأقفال</li><li>مهل الاستجابة والإنجاز للصيانة</li><li>التوزيع الآلي على الغرف</li><li>تصاريح الزوار والمخالفات</li><li>الدفع الإلكتروني المباشر</li><li>التنبؤ بالأعطال</li></ul></div>
+</div>
+<h3>مؤشرات نجاح التجربة</h3>
+<ul>
+<li>90% من طلاب الوحدة التجريبية يجددون دون زيارة المكتب.</li>
+<li>أقل من 5 دقائق يقضيها الطالب في خطوات التجديد، دون احتساب وقت المطابقة.</li>
+<li>تطابق حالة الأسرّة في النظام مع جرد ميداني بنسبة 98% أو أكثر.</li>
+<li>كل بلاغات الصيانة في الوحدة تُسجل في النظام ولها حالة واضحة.</li>
+<li>كل بطاقة باب فعالة مرتبطة بساكن حالي.</li>
+</ul>
+<p class="cap">هذه أهداف مقترحة. يجب قياس الوضع الحالي في المرحلة الأولى حتى يمكن إثبات التحسن.</p>
+<h3>أهم المخاطر</h3>
+<div class="tbl"><table>
+<thead><tr><th>الخطر</th><th>التعامل معه</th></tr></thead>
+<tbody>
+<tr><td>تأخر موافقة الربط مع أنظمة الجامعة</td><td>كل ربط له بديل، فلا يتوقف البناء أو التجربة</td></tr>
+<tr><td>بيانات الغرف الحالية ناقصة أو غير دقيقة</td><td>جرد ميداني للوحدة التجريبية قبل التشغيل</td></tr>
+<tr><td>استمرار المشرفين على الورق</td><td>إشراكهم من المقابلات الأولى، وتقليل إدخالهم اليدوي</td></tr>
+<tr><td>تسليم المشروع دون فريق يصونه</td><td>تحديد جهة مالكة قبل التجربة، وتوثيق وتدريب عند التسليم</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="open">
+<h2>أسئلة يجب حسمها</h2>
+<div class="two">
+<div><h3>مع إدارة السكن والصندوق</h3><ol>
+<li>ما شروط التجديد؟ هل يوجد حد للمعدل أو لسنوات السكن؟</li>
+<li>هل يُخصم من التأمين عند وجود تلفيات أو فقدان البطاقة؟</li>
+<li>هل يُسترد التأمين لمن ترك السكن أو الجامعة قبل التخرج؟</li>
+<li>هل الساكنون الحاليون دفعوا التأمين؟ وأين سجله؟</li>
+<li>كم عدد الوحدات والغرف؟</li>
+<li>ما نظام بطاقات الأبواب، ومن يبرمجها؟</li>
+<li>ماذا يحدث لمن لا يجدد في الموعد؟</li>
+<li>من ينفذ الصيانة: موظفو الجامعة أم مقاول؟</li></ol></div>
+<div><h3>مع تقنية المعلومات</h3><ol>
+<li>هل يوجد نظام سكن داخلي أو مشروع قيد التنفيذ؟</li>
+<li>كيف نسجل نظاما جديدا في الدخول الموحد؟ وهل توجد بيئة اختبار؟</li>
+<li>أي حقل يحمل الرقم الجامعي؟</li>
+<li>ما تقنية تطبيق الجوال؟ وهل يقبل خدمات ويب داخله؟</li>
+<li>هل توجد واجهة برمجية للبيانات الأكاديمية؟</li>
+<li>ما قاعدة البيانات والاستضافة المعتمدة؟</li>
+<li>ما متطلبات الأمن قبل ربط خدمة جديدة؟</li></ol></div>
+</div>
+<div class="note"><p><strong>الخطوة التالية:</strong> مقابلة مشرف وحدة واحدة وسؤال تقنية المعلومات عن وجود نظام قائم. هاتان الإجابتان قد تغيران النطاق أكثر من أي قرار تقني.</p></div>
+</section>
+</main>
+<footer><div class="wrap">
+<strong>المصادر</strong>
+<ul>
+<li><a href="https://sso.iu.edu.sa/.well-known/openid-configuration">وثيقة الدخول الموحد للجامعة</a></li>
+<li><a href="https://iu.edu.sa/">موقع الجامعة الإسلامية</a> وبوابات <span dir="ltr">eservices</span> و<span dir="ltr">eduportal</span> و<span dir="ltr">helpdesk</span>: فحص ترويسات الاستجابة العامة</li>
+<li><a href="https://apps.apple.com/us/app/id1661110615">تطبيق الجامعة في متجر آبل</a>: الخدمات الحالية</li>
+<li><a href="https://saudipedia.com/%D9%83%D9%88%D8%AF-%D8%A7%D9%84%D9%85%D9%86%D8%B5%D8%A7%D8%AA">سعوديبيديا: كود المنصات</a></li>
+<li><a href="https://www.aleqt.com/2025/07/21/article_2764226.html">الاقتصادية: دمج وإغلاق 267 منصة حكومية</a></li>
+<li><a href="https://insightplus.bakermckenzie.com/bm/data-technology/saudi-arabia-publishes-guidance-on-data-breach-notification">بيكر ماكنزي: الإبلاغ عن تسرب البيانات في السعودية</a></li>
+<li>توثيق <span dir="ltr">Vercel</span>: <a href="https://vercel.com/docs/functions/runtimes/container">الحاويات</a>، و<a href="https://vercel.com/docs/git">الربط مع GitHub</a>، و<a href="https://vercel.com/docs/deployments/environments">بيئات النشر</a>، و<a href="https://vercel.com/docs/functions/limitations">الحدود</a></li>
+</ul>
+</div></footer>
+</body>
+</html>

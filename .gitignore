@@ -1,0 +1,37 @@
+.tools/
+bin/
+obj/
+node_modules/
+dist/
+api/Housing.Api/wwwroot/
+
+# ملفات شخصية
+photo_*.jpg
+
+# ملفات محلية ومسودات
+iu-housing-integration-analysis.md
+rooms-design.html
+unit-reference.pdf
+
+# كلمات مرور ومفاتيح الخدمات على الإنترنت
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+.vercel/
+appsettings.Local.json
+appsettings.Production.json
+
+# نسخ قواعد البيانات والسجلات وملفات البيانات، فقد تحتوي بيانات طلاب
+*.dump
+*.sql
+*.bak
+*.log
+*.csv
+*.xls
+*.xlsx
+
+# أي شيء خاص: ضعه في هذا المجلد
+private/
