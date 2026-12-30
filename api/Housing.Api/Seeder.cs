@@ -13,14 +13,29 @@ public static class Seeder
     /// <summary>عدد الغرف في الأرضي والأول والثاني حسب المخطط المعتمد. مواقعها في web/src/unitPlan.ts.</summary>
     public static readonly int[] RoomsPerFloor = [49, 58, 58];
 
+    const string NoHousing = "student.none";
+
     public static async Task Run(HousingDb db)
     {
-        if (await db.Users.AnyAsync()) return;
+        if (await db.Users.AnyAsync(u => u.Username == NoHousing)) return;
         // إذا بدأ خادمان معا ينتظر الثاني الأول. وإذا انقطعت التعبئة لا يبقى منها شيء
         db.Database.SetCommandTimeout(180);
         await using var tx = await db.Database.BeginTransactionAsync();
         await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(441)");
-        if (await db.Users.AnyAsync()) return;
+        if (!await db.Users.AnyAsync()) await Fill(db);
+        // يُضاف أيضا إلى القواعد التي عُبئت قبل وجود هذا الحساب، دون المساس ببياناتها
+        if (!await db.Users.AnyAsync(u => u.Username == NoHousing))
+        {
+            const string no = "441000001";
+            db.MockAcademicRecords.Add(new MockAcademicRecord { StudentNo = no, FullName = "طالب بلا سكن", Major = Majors[0], Nationality = Nations[0] });
+            db.Users.Add(new User { Username = NoHousing, FullName = "طالب بلا سكن", Role = Role.Student, StudentNo = no, IsDemo = true, DemoHint = "لا يوجد سكن مسجل في سجله" });
+            await db.SaveChangesAsync();
+        }
+        await tx.CommitAsync();
+    }
+
+    static async Task Fill(HousingDb db)
+    {
         var rnd = new Random(42);
         var now = DateTime.UtcNow;
 
@@ -98,7 +113,6 @@ public static class Seeder
         }
         db.Tickets.AddRange(tickets);
         await db.SaveChangesAsync();
-        await tx.CommitAsync();
 
         Invoice Paid(User s, Term t, decimal deposit, int daysAgo) => new()
         {

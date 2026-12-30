@@ -27,6 +27,7 @@
 |---|---|
 | طالب ساكن | `student.current` |
 | طالب خريج | `student.graduate` |
+| طالب بلا سكن | `student.none` |
 | مدير السكن | `admin` |
 | مشرف الوحدة 1 | `supervisor1` |
 | موظف الصندوق | `finance` |

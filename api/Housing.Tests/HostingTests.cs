@@ -50,4 +50,18 @@ public class HostingTests(App app) : IClassFixture<App>
         }
         finally { await db.Database.EnsureDeletedAsync(); }
     }
+
+    [Fact]
+    public async Task Student_without_housing_is_added_to_a_database_seeded_before_it()
+    {
+        await using var old = new App();
+        await old.Db(d => d.Users.Where(u => u.Username == "student.none").ExecuteDeleteAsync());
+        await old.Db(d => d.MockAcademicRecords.Where(r => r.StudentNo == "441000001").ExecuteDeleteAsync());
+        var before = await old.Db(d => d.Users.CountAsync());
+        for (var i = 0; i < 2; i++) await old.Db(async d => { await Seeder.Run(d); return 0; });
+        Assert.Equal(before + 1, await old.Db(d => d.Users.CountAsync()));
+        var http = await old.As("student.none");
+        Assert.False((await http.Json("/api/me")).GetProperty("hasHousing").GetBoolean());
+        Assert.Equal(System.Text.Json.JsonValueKind.Null, (await http.Json("/api/student/home")).GetProperty("housing").ValueKind);
+    }
 }

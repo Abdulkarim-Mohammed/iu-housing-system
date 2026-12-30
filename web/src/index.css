@@ -24,6 +24,7 @@ button.link{border:0;background:none;color:var(--g);padding:6px}
 :focus-visible{outline:3px solid #84caa8;outline-offset:2px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 16px}
 .main-action{border-inline-start:5px solid var(--g)}
+.no-housing{text-align:center;padding:40px 20px}.no-housing svg{width:84px;height:84px;padding:18px;border-radius:50%;background:var(--warnl);stroke:var(--warn);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.no-housing h2{margin:16px 0 8px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.row h1,.row h2{margin:0}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.actions:empty{display:none}
 dl{display:grid;grid-template-columns:auto 1fr;gap:5px 24px;margin:0 0 14px}dt{color:var(--soft)}dd{margin:0}

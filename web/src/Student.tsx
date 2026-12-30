@@ -24,7 +24,7 @@ export function StudentHome() {
 
   return <>
     <h1>سكني</h1>
-    {!h && <section className="card main-action"><h2>لا يوجد سكن مسجل باسمك</h2><p>السكن تمنحه إدارة السكن، ولا يُطلب من هذه الخدمة. إذا مُنحت سكنا فستظهر هنا الغرفة والفاتورة.</p><p className="muted">الرقم الجامعي: {d.academic?.studentNo ?? 'غير متوفر'}</p></section>}
+    {!h && <section className="card no-housing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5.5 9.5V20h13V9.5M9.5 12l5 5M14.5 12l-5 5" /></svg><h2>لا يوجد سكن مسجل بسجلك الأكاديمي</h2><p>سيظهر السكن الجامعي هنا في حال تم تسجيله.</p><p className="muted">الرقم الجامعي: {d.academic?.studentNo ?? 'غير متوفر'}</p></section>}
     {h && <section className="card"><p className="ok-line">لديك سكن مسجل</p><div className="row"><h2>{h.unit}، غرفة {h.room}</h2><Tag v={h.status} /></div>
       <dl><dt>الدور</dt><dd>{['الأرضي', 'الأول', 'الثاني'][h.floor] ?? h.floor}</dd><dt>السرير</dt><dd>{h.bed}</dd><dt>بداية السكن</dt><dd>{day(h.startedAt)}</dd>
         <dt>بطاقة الباب</dt><dd>{h.card ? <>{h.card.number} <Tag v={h.card.status} text={h.card.status === 'Lost' ? 'مفقودة' : 'فعالة'} /></> : 'لم تُسلم بعد'}</dd></dl>
