@@ -35,10 +35,10 @@ function useHold(key: unknown) {
 
 const Loading = () => <div className="unit" role="status" aria-label="جار تحميل مخطط الوحدة">
   <div className="head"><i className="sk" style={{ width: 120, height: 38 }} /><i className="look sk" style={{ height: 44 }} /><i className="pdf-sk sk" /></div>
-  <div className="plan off"><div className="slab" style={at(corridor)} />
+  <div className="plan off"><div className="scroll"><div className="map"><div className="slab" style={at(corridor)} />
     {plans[0].services.map((s, i) => !s.open && <div key={i} className="svc sk" style={at(s)} />)}
-    <div className="yard sk" style={at(yard)} />
-    <div className="rooms-on">{plans[0].slots.map((s, i) => <div key={i} className="room" style={at(s)}><span className="sk" /></div>)}</div></div>
+    <div className="rooms-on">{plans[0].slots.map((s, i) => <div key={i} className="room" style={at(s)}><span className="sk" /></div>)}</div></div></div>
+    <div className="yard sk" style={at(yard)} /></div>
   <div className="floors">{floors.map(f => <i key={f} className="sk" />)}</div></div>
 
 export function Unit() {
@@ -63,6 +63,7 @@ function Plan({ name, rooms, areas, reload }: { name: string; rooms: Room[]; are
   const [moving, setMoving] = useState<Moving>()
   const plan = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
   const f = floor ?? 0
   const here = useMemo(() => rooms.filter(r => r.floor === f).sort((a, b) => a.number.localeCompare(b.number, 'en', { numeric: true })), [rooms, f])
   const room = here.find(r => r.id === sel)
@@ -79,6 +80,8 @@ function Plan({ name, rooms, areas, reload }: { name: string; rooms: Room[]; are
     // على الجوال تغطي البيانات أسفل الشاشة، فنرفع الغرفة المختارة لتبقى ظاهرة
     const b = button(sel)?.getBoundingClientRect()
     if (b && matchMedia('(max-width:860px)').matches && (b.top < 0 || b.bottom > innerHeight * .26)) scrollBy({ top: b.top - innerHeight * .08 })
+    // ونسحب الخريطة إليها إذا كانت في النصف المخفي، مثلا بعد البحث
+    if (b && (b.left < 0 || b.right > innerWidth)) scroller.current?.scrollBy({ left: b.left + b.width / 2 - innerWidth / 2 })
   }, [sel])
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return; if (q) setQ(''); else if (sel) close(); else if (moving) setMoving(undefined) }
@@ -105,7 +108,9 @@ function Plan({ name, rooms, areas, reload }: { name: string; rooms: Room[]; are
       <a className="pdf" href="/api/staff/unit-plan" download aria-label="تحميل مخطط الوحدة PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg><span>تحميل مخطط الوحدة</span> PDF</a></div>
 
     <div ref={plan} className={'plan' + (floor === undefined ? ' off' : '') + (fits ? '' : ' list')}>
+      <div ref={scroller} className="scroll"><div className="map">
       <div className="slab" style={at(corridor)} />
+      <div className="hole" style={at(yard)} aria-hidden="true"><span>اسحب لليسار لباقي الوحدة</span><span>اسحب لليمين للعودة</span></div>
       <section className="areas" aria-label="المرافق">{plans[f].services.map((s, i) => {
         const a = areas.find(x => x.key === s.key)
         if (!a) return <div key={i} className={'svc' + (s.open ? ' open' : '')} style={at(s)}>{s.label}</div>
@@ -113,8 +118,13 @@ function Plan({ name, rooms, areas, reload }: { name: string; rooms: Room[]; are
         return <button key={a.key} data-room={a.key} disabled={!!moving} style={at(s)} className={'svc' + (a.key === sel ? ' sel' : '') + (filter === 'fix' && !n ? ' dim' : '')} tabIndex={floor === undefined ? -1 : undefined} aria-hidden={floor === undefined || undefined}
           aria-label={`${a.name}، ${n ? 'بلاغ صيانة مفتوح' : 'لا توجد طلبات صيانة'}`} onClick={() => a.key === sel ? close() : setSel(a.key)}><span>{s.label}</span><span className="full-name">{a.name}</span>{n > 0 && <em className="dots"><s /></em>}</button>
       })}</section>
-      <div ref={panel} tabIndex={-1} className={'yard ' + (room || area ? 'detail' : 'sum')} style={at(yard)}>
-        {floor === undefined ? <><h2>اختر الدور</h2><p>تظهر غرف الدور وحالتها، ثم اضغط أي غرفة لعرض بياناتها هنا.</p></>
+      <section className="rooms-on" aria-label="الغرف">{here.map(r => { const st = stateOf(r); return <button key={r.id} data-room={r.id} style={fits ? at(plans[f].slots[r.slot! - 1]) : undefined}
+        className={`room ${st}${r.id === sel ? ' sel' : ''}${(moving ? !target(r) : filter && !matches(r, filter)) ? ' dim' : ''}`} tabIndex={floor === undefined ? -1 : undefined} aria-hidden={floor === undefined || undefined}
+        aria-label={`غرفة ${r.number}، ${states[st]}${r.openTickets ? '، بلاغ صيانة مفتوح' : ''}${unpaid(r) ? '، رسوم غير مسددة' : ''}`} onClick={() => r.id === sel ? close() : setSel(r.id)}>
+        <span><b>{r.number}</b>{st !== 'out' && <i>{r.beds.map(b => <u key={b.id} className={b.stay ? 'on' : ''} />)}</i>}</span>{(r.openTickets > 0 || unpaid(r)) && <em className="dots">{r.openTickets > 0 && <s />}{unpaid(r) && <s className="red" />}</em>}</button> })}</section>
+      </div></div>
+      <div ref={panel} tabIndex={-1} className={'yard ' + (room || area ? 'detail' : floor === undefined ? 'sum start' : 'sum')} style={at(yard)}>
+        {floor === undefined ? <><h2>اختر الدور</h2><p>ثم اضغط على أي مرفق لعرض بياناته.</p></>
           : area ? <AreaDetail key={area.key} area={area} close={close} /> : room && moving ? <Pick key={room.id} moving={moving} room={room} back={close} done={() => { setMoving(undefined); reload(); go(room.floor, room.id) }} />
             : room ? <Detail key={room.id} room={room} reload={reload} close={close} move={startMove} />
             : moving ? <><h2>نقل {moving.stay.student}</h2><p>من غرفة {moving.room.number}، السرير {moving.bed.label}. اختر من المخطط غرفة فيها سرير شاغر، أو غرفة الطالب الذي سيبدل معه. تستطيع تغيير الدور أو البحث بالاسم.</p><div><button onClick={() => { setMoving(undefined); go(moving.room.floor, moving.room.id) }}>إلغاء النقل</button></div></>
@@ -122,10 +132,6 @@ function Plan({ name, rooms, areas, reload }: { name: string; rooms: Room[]; are
               <div className="sts">{Object.entries(states).map(([k, t]) => <button key={k} aria-pressed={filter === k} onClick={() => toggle(k)}><em className={k} /><b>{here.filter(r => stateOf(r) === k).length}</b>{t}</button>)}</div>
               <div className="todo">{todo.map(([k, t, is]) => { const n = here.filter(is).length + (k === 'fix' ? areas.filter(a => a.floor === f && a.tickets.length > 0).length : 0); return n > 0 && <button key={k} className={k} aria-pressed={filter === k} onClick={() => toggle(k)}>{t}: {n}</button> })}</div></>}
       </div>
-      <section className="rooms-on" aria-label="الغرف">{here.map(r => { const st = stateOf(r); return <button key={r.id} data-room={r.id} style={fits ? at(plans[f].slots[r.slot! - 1]) : undefined}
-        className={`room ${st}${r.id === sel ? ' sel' : ''}${(moving ? !target(r) : filter && !matches(r, filter)) ? ' dim' : ''}`} tabIndex={floor === undefined ? -1 : undefined} aria-hidden={floor === undefined || undefined}
-        aria-label={`غرفة ${r.number}، ${states[st]}${r.openTickets ? '، بلاغ صيانة مفتوح' : ''}${unpaid(r) ? '، رسوم غير مسددة' : ''}`} onClick={() => r.id === sel ? close() : setSel(r.id)}>
-        <span><b>{r.number}</b>{st !== 'out' && <i>{r.beds.map(b => <u key={b.id} className={b.stay ? 'on' : ''} />)}</i>}</span>{(r.openTickets > 0 || unpaid(r)) && <em className="dots">{r.openTickets > 0 && <s />}{unpaid(r) && <s className="red" />}</em>}</button> })}</section>
     </div>
     <div className="floors" role="group" aria-label="اختيار الدور">{floors.map((t, i) => <button key={i} aria-pressed={floor === i} onClick={() => { go(i); if (matchMedia('(max-width:860px)').matches) plan.current?.scrollIntoView() }}><b>{t}</b>
       <span>الأسرّة الشاغرة: {rooms.filter(r => r.floor === i).flatMap(r => r.outOfService ? [] : r.beds).filter(b => !b.stay).length}</span></button>)}</div>
