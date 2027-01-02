@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { call, useLoad, type Me, type Role } from './api'
+import { Header } from './Header'
 import { State, ToastHost } from './ui'
 import { StudentHome, StudentComplaints } from './Student'
 import { Tickets } from './Tickets'
@@ -20,11 +21,9 @@ export default function App() {
   const { data: me, error, reload } = useLoad<Me>('/me')
   return <ToastHost>
     <div className="demo">نسخة تجريبية ببيانات وهمية. ليست خدمة رسمية من الجامعة.</div>
-    {me ? <Shell me={me} reload={reload} /> : error ? <><header className="top"><div className="wrap"><Brand /></div></header><Login onDone={reload} /></> : <State reload={reload} />}
+    {me ? <Shell me={me} reload={reload} /> : error ? <><Header /><Login onDone={reload} /></> : <State reload={reload} />}
   </ToastHost>
 }
-
-const Brand = () => <div className="brand"><img src="/iu-logo-white.svg" alt="الجامعة الإسلامية بالمدينة المنورة" width="227" height="58" /><strong>إدارة السكن</strong></div>
 
 function Shell({ me, reload }: { me: Me; reload: () => void }) {
   const go = useNavigate()
@@ -32,11 +31,7 @@ function Shell({ me, reload }: { me: Me; reload: () => void }) {
   const logout = async () => { await call('/auth/logout', {}).catch(() => {}); go('/'); reload() }
   const r = me.role
   return <>
-    <header className={'top' + (nav[r].length <= 5 ? ' slim' : '')}><div className="wrap">
-      <Brand />
-      <nav aria-label="القائمة الرئيسية">{(r === 'Student' && !me.hasHousing ? nav[r].slice(0, 1) : nav[r]).map(([to, t]) => <NavLink key={to} to={to} end>{t}</NavLink>)}</nav>
-      <div className="who"><span>{me.fullName}</span><button className="link" onClick={logout}>خروج</button></div>
-    </div></header>
+    <Header me={me} links={r === 'Student' && !me.hasHousing ? nav[r].slice(0, 1) : nav[r]} onLogout={logout} />
     <main className="wrap"><Routes>
       {r === 'Student' && <><Route path="/" element={<StudentHome />} /><Route path="/tickets" element={<Tickets role={r} />} /><Route path="/complaints" element={<StudentComplaints />} /></>}
       {(r === 'Supervisor' || r === 'Admin') && <>

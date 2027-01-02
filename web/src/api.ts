@@ -21,6 +21,7 @@ export async function call<T = void>(url: string, body?: unknown, method = body 
     const e = await r.json().catch(() => null)
     throw new ApiError(e?.message ?? (r.status === 401 ? 'انتهت الجلسة. سجل الدخول من جديد.' : r.status === 403 ? 'لا تملك صلاحية لهذا الإجراء.' : r.status === 413 ? 'الملفات المرسلة أكبر من الحد المسموح.' : 'حدث خطأ غير متوقع.'), r.status, e?.code)
   }
+  if (method !== 'GET' && !url.startsWith('/auth')) dispatchEvent(new Event('housing:changed'))
   return (r.status === 204 ? undefined : await r.json()) as T
 }
 
@@ -38,7 +39,7 @@ export function useLoad<T>(url: string | null) {
 }
 
 export type Role = 'Student' | 'Supervisor' | 'Admin' | 'Technician' | 'Finance'
-export type Me = { fullName: string; role: Role; studentNo?: string; unit?: string; hasHousing: boolean }
+export type Me = { fullName: string; role: Role; studentNo?: string; unit?: string; hasHousing: boolean; housing?: string; academic?: string; employeeNo?: string; email: string }
 
 export const L: Record<string, string> = {
   Regular: 'منتظم', Deferred: 'مؤجل أو معتذر', Graduated: 'متخرج', Withdrawn: 'منسحب',

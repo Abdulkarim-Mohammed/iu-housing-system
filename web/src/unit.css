@@ -58,6 +58,5 @@ h2,h3,p{margin:0}
 /* الخريطة كاملة ظاهرة، فلا داعي لعبارة السحب */
 @media(min-width:690px){.unit .hole span{display:none}}
 @media(max-width:430px){.unit{.beds{gap:12px}.pdf span{display:none}}}
-/* شريط علوي بصف واحد عندما تكفي المساحة للتبويبات */
-@media(min-width:1000px){.top.slim .wrap{flex-wrap:nowrap;padding-top:0}.top.slim .brand{padding:9px 0}.top.slim .brand img{width:188px;height:48px}.top.slim nav{order:0;flex:0 1 auto}.top.slim nav a{padding:20px 12px 17px}.top.slim .who{padding:0}}
+
 @media(prefers-reduced-motion:reduce){.unit .room>span{transition:none}}

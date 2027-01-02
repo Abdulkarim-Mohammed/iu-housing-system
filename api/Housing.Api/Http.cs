@@ -42,11 +42,16 @@ public static class Http
             return Results.NoContent();
         });
         app.MapPost("/api/auth/logout", async (HttpContext ctx) => { await ctx.SignOutAsync(); return Results.NoContent(); });
-        app.MapGet("/api/me", async (HttpContext ctx, HousingDb db) =>
+        app.MapGet("/api/me", async (HttpContext ctx, HousingDb db, Rules rules, IStudentDirectory dir) =>
         {
             var u = ctx.Me();
-            return new { u.FullName, u.Role, u.StudentNo, u.UnitId,
-                HasHousing = u.Role == Role.Student && await db.Assignments.AnyAsync(a => a.StudentId == u.Id && Rules.Current.Contains(a.Status)),
+            var student = u.Role == Role.Student;
+            var room = student ? (await rules.CurrentAssignment(u.Id))?.Bed.Room : null;
+            return new { u.FullName, u.Role, u.StudentNo, u.UnitId, HasHousing = room is not null,
+                Housing = room is null ? null : $"{room.Unit.Name}، غرفة {room.Number}",
+                Academic = student ? (await dir.GetAsync([u.StudentNo!])).GetValueOrDefault(u.StudentNo!)?.Status : null,
+                // وهميان حتى يأتي الدخول بالحساب الجامعي
+                EmployeeNo = student ? null : (100000 + u.Id).ToString(), Email = $"{u.Username}@example.com",
                 Unit = await db.Units.Where(x => x.Id == u.UnitId).Select(x => x.Name).FirstOrDefaultAsync() };
         }).RequireAuthorization();
     }

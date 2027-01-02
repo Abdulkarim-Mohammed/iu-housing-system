@@ -28,6 +28,20 @@ public class HostingTests(App app) : IClassFixture<App>
         Assert.Contains("Neon", Assert.Throws<InvalidOperationException>(() => Connection.From(Config())).Message);
     }
 
+    [Theory]
+    [InlineData("/")]
+    [InlineData("/stats")]
+    public async Task Returning_visitor_always_gets_the_latest_page(string page)
+    {
+        var http = app.CreateClient();
+        var req = new HttpRequestMessage(HttpMethod.Get, page);
+        req.Headers.TryAddWithoutValidation("If-None-Match", "*");
+        req.Headers.IfModifiedSince = DateTimeOffset.UtcNow.AddDays(1);
+        var res = await http.SendAsync(req);
+        Assert.Equal(System.Net.HttpStatusCode.OK, res.StatusCode);
+        Assert.True(res.Headers.CacheControl!.NoStore);
+    }
+
     [Fact]
     public async Task Session_keys_are_stored_in_the_database()
     {

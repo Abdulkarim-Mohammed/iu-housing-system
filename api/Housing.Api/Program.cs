@@ -45,6 +45,13 @@ app.Use(async (ctx, next) =>
     ctx.Response.Headers.XContentTypeOptions = "nosniff";
     ctx.Response.Headers.XFrameOptions = "DENY";
     ctx.Response.Headers.ContentSecurityPolicy = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'";
+    // صفحة الموقع لا تُحفظ في المتصفح. تاريخ الملفات في Vercel ثابت، فكان المتصفح يظن أن الصفحة لم تتغير ويعرض النسخة القديمة بعد التحديث
+    if (!Path.HasExtension(ctx.Request.Path))
+    {
+        ctx.Response.Headers.CacheControl = "no-store";
+        ctx.Request.Headers.Remove("If-None-Match");
+        ctx.Request.Headers.Remove("If-Modified-Since");
+    }
     if (ctx.Request.Path.StartsWithSegments("/api"))
     {
         ctx.Response.Headers.CacheControl = "no-store";
@@ -84,6 +91,7 @@ app.MapAuth();
 app.MapStudent();
 app.MapStaff();
 app.MapTickets();
+app.MapNotifications();
 app.MapFiles();
 app.Map("/api/{**rest}", () => Results.NotFound());
 app.MapFallbackToFile("index.html");

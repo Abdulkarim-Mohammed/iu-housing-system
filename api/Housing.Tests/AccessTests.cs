@@ -21,6 +21,7 @@ public class AccessTests(App app) : IClassFixture<App>
 
     [Theory]
     [InlineData("/api/me")]
+    [InlineData("/api/notifications")]
     [InlineData("/api/student/home")]
     [InlineData("/api/staff/overview")]
     [InlineData("/api/tickets")]
