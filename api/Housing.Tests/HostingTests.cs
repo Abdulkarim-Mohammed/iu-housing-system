@@ -40,6 +40,8 @@ public class HostingTests(App app) : IClassFixture<App>
         var res = await http.SendAsync(req);
         Assert.Equal(System.Net.HttpStatusCode.OK, res.StatusCode);
         Assert.True(res.Headers.CacheControl!.NoStore);
+        Assert.Null(res.Headers.ETag);
+        Assert.Null(res.Content.Headers.LastModified);
     }
 
     [Fact]

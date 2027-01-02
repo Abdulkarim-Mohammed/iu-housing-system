@@ -51,6 +51,8 @@ app.Use(async (ctx, next) =>
         ctx.Response.Headers.CacheControl = "no-store";
         ctx.Request.Headers.Remove("If-None-Match");
         ctx.Request.Headers.Remove("If-Modified-Since");
+        // وبلا بصمة في الرد، لأن خوادم Vercel تقارنها بنفسها وترد 304
+        ctx.Response.OnStarting(() => { ctx.Response.Headers.Remove("ETag"); ctx.Response.Headers.Remove("Last-Modified"); return Task.CompletedTask; });
     }
     if (ctx.Request.Path.StartsWithSegments("/api"))
     {
