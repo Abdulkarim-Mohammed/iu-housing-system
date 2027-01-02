@@ -61,7 +61,7 @@ h2,h3,p{margin:0}
 
 /* الكمبيوتر: الصفحة كاملة في نافذة واحدة بلا تمرير. الخريطة يمينا بارتفاع المساحة المتاحة، والأدوار والبيانات يسارها.
    --above ارتفاع الشريط العلوي، وله قيمة أصغر في الشاشات القصيرة (index.css) */
-@media(min-width:1100px){
+@media(min-width:1000px){
 main:has(.units){--mh:clamp(400px,calc(100vh - var(--above) - 80px),760px);--mw:calc(var(--mh)*1.305);max-width:max(1120px,calc(var(--mw) + 560px));padding-top:10px;padding-bottom:12px}
 .units{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.units>.tabs{margin:0}.units>.tabs+.unit h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .unit{display:contents;

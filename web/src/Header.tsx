@@ -17,8 +17,8 @@ export function Header({ me, links = [], onLogout }: { me?: Me; links?: [string,
   const title = !me ? 'السكن الطلابي' : me.role === 'Student' ? 'السكن الجامعي' : 'إدارة السكن'
   useEffect(() => { document.title = title }, [title])
   return <header className="top">
-    <div className="wrap">
-      <img src="/iu-logo-green.svg" alt="الجامعة الإسلامية بالمدينة المنورة" width="211" height="54" />
+    <div className={'wrap' + (links.length <= 5 ? ' few' : '')}>
+      <img src="/iu-logo-green.svg" alt="الجامعة الإسلامية بالمدينة المنورة" width="236" height="60" />
       {me && <><nav aria-label="القائمة الرئيسية">{links.map(([to, t]) => <NavLink key={to} to={to} end>{t}</NavLink>)}</nav><Tools me={me} onLogout={onLogout!} /></>}
     </div>
     <div className="band"><b>{title}</b>{me && <span>بوابة السكن الطلابي</span>}</div>

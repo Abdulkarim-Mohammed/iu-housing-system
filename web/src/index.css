@@ -8,21 +8,26 @@ h1,h2,h3,b,strong{font-weight:600}
 .muted{color:var(--soft)}.err{color:var(--bad)}.pad{padding:18px 0}small{font-size:13.5px}
 .demo{background:var(--gd) url(/header-strip.svg) center/cover;color:#fff;text-align:center;font-size:14px;padding:4px 12px}
 .top{background:#fff}
-.top .wrap{display:flex;align-items:center;gap:0 18px;min-height:84px}.top img{display:block;flex:none}
+/* القائمة في المنتصف فوق العنوان، والشعار والأدوات على جانبيها */
+.top .wrap{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:0 16px;min-height:84px}.top img{display:block;width:236px;height:60px}
 .top nav{display:flex;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
 .top nav a{flex:none;padding:10px 11px;color:inherit;text-decoration:none;white-space:nowrap;border-inline-end:1px solid #dfe5e2}.top nav a:last-child{border-inline-end:0}
 .top nav a:hover{background:var(--gl)}.top nav a.active{color:var(--gd);font-weight:600;box-shadow:inset 0 -3px var(--g)}
 .top :focus-visible{outline-color:var(--g);outline-offset:-3px}
 .band{background:var(--gd) url(/header-band.svg) center/cover;color:#fff;text-align:center;padding:14px 16px}.band b{display:block;font-size:28px;line-height:1.3}.band span{color:#f3d669}
-.tools{position:relative;display:flex;align-items:center;gap:2px;margin-inline-start:auto;flex:none}
+.tools{position:relative;display:flex;align-items:center;gap:2px;justify-self:end}
 .tools>button{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;padding:0 9px;border:0;background:none}.tools>button:hover,.tools>button[aria-expanded=true]{background:var(--gl)}
 .tools svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.out svg{color:#b8930f}.out .solid{fill:currentColor;stroke:none}[dir=rtl] .out svg{transform:scaleX(-1)}
 .tools em{position:absolute;top:2px;inset-inline-start:3px;min-width:19px;height:19px;border-radius:10px;background:#d92d20;color:#fff;font:600 12px/19px "IBM Plex Sans Arabic",sans-serif;text-align:center}
 .pop{position:absolute;z-index:8;top:50px;inset-inline-end:0;width:300px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px #0b2e1f33;padding:14px 16px;font-size:15px}.pop h2{font-size:16px}
 .pop p,.pop>button{margin:0;padding:9px 0;border:0;border-top:1px solid var(--line);border-radius:0}.pop>button{display:block;width:100%;background:none;text-align:start}.pop>button:hover{color:var(--g)}.pop .pair{display:flex;justify-content:space-between}
 .pop dl{display:block;border-top:1px solid var(--line);padding-top:8px;margin:0 0 6px}.pop dl div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:2px 0}.pop dd{overflow-wrap:anywhere}
-@media(max-width:1090px){.top .wrap{flex-wrap:wrap;min-height:0;padding-top:10px}.top nav{order:3;flex-basis:100%;margin-top:6px}}
-@media(max-width:640px){.demo{font-size:12px}.top .wrap{gap:0 6px;padding:6px 12px 0}.top img{width:148px;height:38px}.top nav a{padding:10px 12px;font-size:15px}.tools{gap:0}.tools>button{min-width:42px;padding:0 6px}.tools svg{width:23px;height:23px}.out span,.band span{display:none}.band{padding:9px}.band b{font-size:21px}}
+@media(max-width:1180px){.top img{width:204px;height:52px}.top nav a{padding:10px 7px;font-size:15.5px}.top .few nav a{padding:10px}}
+@media(max-width:1050px){.top nav a{padding:10px 5px}}@media(max-width:890px){.top .few nav a{padding:10px 8px}}
+/* لا تكفي المساحة لصف واحد: القائمة في صف ثان. قائمة المدير أطول فتنزل قبل غيرها */
+@media(max-width:999px){.top .wrap:not(.few){grid-template-columns:1fr auto;min-height:0;padding-top:10px}.top .wrap:not(.few) nav{order:3;grid-column:1/-1;justify-content:safe center;margin-top:6px}}
+@media(max-width:839px){.top .wrap.few{grid-template-columns:1fr auto;min-height:0;padding-top:10px}.top .wrap.few nav{order:3;grid-column:1/-1;justify-content:safe center;margin-top:6px}}
+@media(max-width:640px){.demo{font-size:12px}.top .wrap.wrap{gap:0 6px;padding:6px 12px 0}.top img{width:156px;height:40px}.top .wrap nav a{padding:10px 12px;font-size:15px}.tools{gap:0}.tools>button{min-width:42px;padding:0 6px}.tools svg{width:23px;height:23px}.out span,.band span{display:none}.band{padding:9px}.band b{font-size:21px}}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 15px;min-height:42px;cursor:pointer}
 button:hover:not(:disabled){border-color:var(--g)}button:disabled{opacity:.5;cursor:not-allowed}
@@ -64,4 +69,4 @@ dialog form>label{display:block;margin:14px 0}dialog .check{display:flex;gap:10p
 .tile{width:230px;min-height:170px;display:grid;place-items:center;align-content:center;gap:12px;font-size:18px;border-radius:16px;margin-top:18px}.tile svg{width:56px;height:56px;padding:13px;border-radius:50%;background:#069454;stroke:#fff;stroke-width:1.8;fill:none;stroke-linecap:round}
 .find{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.find label{flex:1;min-width:220px;max-width:460px}
 /* شاشة كمبيوتر قصيرة: الشريط العلوي أقل ارتفاعا */
-@media(min-width:1100px) and (max-height:820px){:root{--above:134px}.demo{font-size:12.5px;line-height:20px;padding:2px 12px}.top .wrap{min-height:66px}.top img{width:180px;height:46px}.band{display:flex;justify-content:center;align-items:baseline;gap:14px;height:44px;padding:0 16px;line-height:44px}.band b{font-size:22px;line-height:inherit}}
+@media(min-width:1000px) and (max-height:820px){:root{--above:134px}.demo{font-size:12.5px;line-height:20px;padding:2px 12px}.top .wrap{min-height:66px}.top img{width:204px;height:52px}.band{display:flex;justify-content:center;align-items:baseline;gap:14px;height:44px;padding:0 16px;line-height:44px}.band b{font-size:22px;line-height:inherit}}
