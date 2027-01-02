@@ -1,4 +1,4 @@
-:root{--g:#1b8354;--gd:#14573a;--gl:#ecfdf3;--ink:#1f2a37;--soft:#5b6675;--line:#d2d6db;--bg:#f7f8f9;--bad:#b42318;--badl:#fef3f2;--warn:#93370d;--warnl:#fffaeb;--info:#175cd3;--infol:#eff8ff}
+:root{--above:209px;--g:#1b8354;--gd:#14573a;--gl:#ecfdf3;--ink:#1f2a37;--soft:#5b6675;--line:#d2d6db;--bg:#f7f8f9;--bad:#b42318;--badl:#fef3f2;--warn:#93370d;--warnl:#fffaeb;--info:#175cd3;--infol:#eff8ff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -63,3 +63,5 @@ dialog form>label{display:block;margin:14px 0}dialog .check{display:flex;gap:10p
 .ok-line{color:#085d3a;font-weight:600;margin:0}
 .tile{width:230px;min-height:170px;display:grid;place-items:center;align-content:center;gap:12px;font-size:18px;border-radius:16px;margin-top:18px}.tile svg{width:56px;height:56px;padding:13px;border-radius:50%;background:#069454;stroke:#fff;stroke-width:1.8;fill:none;stroke-linecap:round}
 .find{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.find label{flex:1;min-width:220px;max-width:460px}
+/* شاشة كمبيوتر قصيرة: الشريط العلوي أقل ارتفاعا */
+@media(min-width:1100px) and (max-height:820px){:root{--above:134px}.demo{font-size:12.5px;line-height:20px;padding:2px 12px}.top .wrap{min-height:66px}.top img{width:180px;height:46px}.band{display:flex;justify-content:center;align-items:baseline;gap:14px;height:44px;padding:0 16px;line-height:44px}.band b{font-size:22px;line-height:inherit}}

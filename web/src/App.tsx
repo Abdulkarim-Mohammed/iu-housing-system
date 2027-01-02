@@ -53,7 +53,7 @@ function Login({ onDone }: { onDone: () => void }) {
   const [opened, setOpened] = useState(false)
   if (!opened) return <main className="wrap login"><h1>الخدمات الإلكترونية</h1>
     <p className="muted">محاكاة لمربع الخدمة كما سيظهر في بوابة الجامعة.</p>
-    <button className="card tile" onClick={() => setOpened(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v17M20 4v17M4 9h16M4 18h16M7 9V7h4v2M7 18v-2h4v2" /></svg><b>إدارة السكن</b></button></main>
+    <button className="card tile" onClick={() => setOpened(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v17M20 4v17M4 9h16M4 18h16M7 9V7h4v2M7 18v-2h4v2" /></svg><b>السكن الطلابي</b></button></main>
   if (!data) return <main className="wrap"><State error={error} reload={reload} /></main>
   const enter = async (username: string) => {
     setBusy(true)

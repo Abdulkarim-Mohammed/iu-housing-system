@@ -35,11 +35,11 @@ function useHold(key: unknown) {
 
 const Loading = () => <div className="unit" role="status" aria-label="جار تحميل مخطط الوحدة">
   <div className="head"><i className="sk" style={{ width: 120, height: 38 }} /><i className="look sk" style={{ height: 44 }} /><i className="pdf-sk sk" /></div>
-  <div className="plan off"><div className="scroll"><div className="map"><div className="slab" style={at(corridor)} />
+  <div className="body"><div className="plan off"><div className="scroll"><div className="map"><div className="slab" style={at(corridor)} />
     {plans[0].services.map((s, i) => !s.open && <div key={i} className="svc sk" style={at(s)} />)}
     <div className="rooms-on">{plans[0].slots.map((s, i) => <div key={i} className="room" style={at(s)}><span className="sk" /></div>)}</div></div></div>
-    <div className="yard sk" style={at(yard)} /></div>
-  <div className="floors">{floors.map(f => <i key={f} className="sk" />)}</div></div>
+    <div className="yard start sk" style={at(yard)} /></div>
+  <div className="floors">{floors.map(f => <i key={f} className="sk" />)}</div></div></div>
 
 export function Unit() {
   const units = useLoad<{ id: number; name: string }[]>('/staff/units')
@@ -50,9 +50,9 @@ export function Unit() {
   const hold = useHold(unit)
   const error = units.error ?? rooms.error ?? areas.error
   if (error) return <State error={error} reload={() => { units.reload(); rooms.reload(); areas.reload() }} />
-  return <>
+  return <div className="units">
     {units.data && units.data.length > 1 && <div className="tabs" role="group" aria-label="الوحدة">{units.data.map(x => <button key={x.id} aria-pressed={x.id === u?.id} onClick={() => setUnit(x.id)}>{x.name}</button>)}</div>}
-    {hold || !u || !rooms.data || !areas.data ? <Loading /> : <Plan key={u.id} name={u.name} rooms={rooms.data} areas={areas.data} reload={rooms.reload} />}</>
+    {hold || !u || !rooms.data || !areas.data ? <Loading /> : <Plan key={u.id} name={u.name} rooms={rooms.data} areas={areas.data} reload={rooms.reload} />}</div>
 }
 
 function Plan({ name, rooms, areas, reload }: { name: string; rooms: Room[]; areas: Area[]; reload: () => void }) {
@@ -107,10 +107,10 @@ function Plan({ name, rooms, areas, reload }: { name: string; rooms: Room[]; are
         {find && <div className="hits">{hits.map(({ r, t }, i) => <button key={i} onClick={() => go(r.floor, r.id)}>غرفة {r.number}، {floors[r.floor]}<small>{t}</small></button>)}{hits.length === 0 && <p>لا توجد نتيجة</p>}</div>}</div>
       <a className="pdf" href="/api/staff/unit-plan" download aria-label="تحميل مخطط الوحدة PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg><span>تحميل مخطط الوحدة</span> PDF</a></div>
 
-    <div ref={plan} className={'plan' + (floor === undefined ? ' off' : '') + (fits ? '' : ' list')}>
+    <div className="body"><div ref={plan} className={'plan' + (floor === undefined ? ' off' : '') + (fits ? '' : ' list')}>
       <div ref={scroller} className="scroll"><div className="map">
       <div className="slab" style={at(corridor)} />
-      <div className="hole" style={at(yard)} aria-hidden="true"><span>اسحب لليسار لباقي الوحدة</span><span>اسحب لليمين للعودة</span></div>
+      <div className="hole" style={at(yard)} aria-hidden="true"><span>اسحب لليسار لباقي الوحدة</span><span>اسحب لليمين للعودة</span><p>{floors[f]}<small>{moving ? 'اختر غرفة من المخطط.' : 'اضغط على أي مرفق لعرض بياناته.'}</small></p></div>
       <section className="areas" aria-label="المرافق">{plans[f].services.map((s, i) => {
         const a = areas.find(x => x.key === s.key)
         if (!a) return <div key={i} className={'svc' + (s.open ? ' open' : '')} style={at(s)}>{s.label}</div>
@@ -134,7 +134,7 @@ function Plan({ name, rooms, areas, reload }: { name: string; rooms: Room[]; are
       </div>
     </div>
     <div className="floors" role="group" aria-label="اختيار الدور">{floors.map((t, i) => <button key={i} aria-pressed={floor === i} onClick={() => { go(i); if (matchMedia('(max-width:860px)').matches) plan.current?.scrollIntoView() }}><b>{t}</b>
-      <span>الأسرّة الشاغرة: {rooms.filter(r => r.floor === i).flatMap(r => r.outOfService ? [] : r.beds).filter(b => !b.stay).length}</span></button>)}</div>
+      <span>الأسرّة الشاغرة: {rooms.filter(r => r.floor === i).flatMap(r => r.outOfService ? [] : r.beds).filter(b => !b.stay).length}</span></button>)}</div></div>
   </div>
 }
 

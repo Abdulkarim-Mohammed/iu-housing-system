@@ -12,16 +12,16 @@ const icons = {
   user: <Icon box="0 0 25 27" d="M18.100 7a5.900 5.900 0 1 1-11.800 0 5.900 5.900 0 0 1 11.800 0zM1.200 21.300c1.900-3 6.300-5.800 11-5.800s9.100 2.800 11 5.800c-1.200 2.700-3.700 4.200-5.900 4.200H7.100c-2.200 0-4.700-1.500-5.900-4.200z" />,
 }
 
-/** الشريط العلوي: شعار وقائمة وأدوات، وتحته عنوان النظام. للطالب «السكن الجامعي»، ولغيره «إدارة السكن». */
+/** الشريط العلوي: شعار وقائمة وأدوات، وتحته عنوان النظام. قبل الدخول «السكن الطلابي»، وللطالب «السكن الجامعي»، ولغيره «إدارة السكن». */
 export function Header({ me, links = [], onLogout }: { me?: Me; links?: [string, string][]; onLogout?: () => void }) {
-  const title = me?.role === 'Student' ? 'السكن الجامعي' : 'إدارة السكن'
+  const title = !me ? 'السكن الطلابي' : me.role === 'Student' ? 'السكن الجامعي' : 'إدارة السكن'
   useEffect(() => { document.title = title }, [title])
   return <header className="top">
     <div className="wrap">
       <img src="/iu-logo-green.svg" alt="الجامعة الإسلامية بالمدينة المنورة" width="211" height="54" />
       {me && <><nav aria-label="القائمة الرئيسية">{links.map(([to, t]) => <NavLink key={to} to={to} end>{t}</NavLink>)}</nav><Tools me={me} onLogout={onLogout!} /></>}
     </div>
-    <div className="band"><b>{title}</b><span>بوابة السكن الطلابي</span></div>
+    <div className="band"><b>{title}</b>{me && <span>بوابة السكن الطلابي</span>}</div>
   </header>
 }
 
